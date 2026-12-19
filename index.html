@@ -233,7 +233,7 @@ table.sc td.l{position:sticky;left:0;background:var(--panel);padding-right:10px}
 .awt{font-size:13px;font-weight:700;color:var(--mut)}.awn{font:700 30px/1.05 "Barlow Condensed",Inter,sans-serif;margin:4px 0 2px}.awv{font-weight:600}
 .mix{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;align-items:center;gap:10px;min-height:40px}
 .mix .st{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden}.mix .st i{display:block;min-width:3px}
-.mix .pob{font-size:22px;text-align:right}.mix.me b,tr.me td.l b{color:var(--gold)}
+.mix .pob{font-size:22px;text-align:right}.mix.you b,tr.you td.l b{color:var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .best{color:var(--tq);font-weight:700}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 14px}
@@ -1078,14 +1078,14 @@ function viewStats() {
   // scoring mix: one stacked bar per player, good to bad
   const pob = s => (s.ea + s.bi + s.pa) / s.holes, mix = rows.slice().sort((a, b) => pob(b) - pob(a));
   const pct = (n, d) => Math.round(n / d * 100);
-  h += `<h3 class="sec">Scoring mix</h3><div class="card">${mix.map(s => `<div class="mix${s.id === ui.me ? " me" : ""}"><b>${esc(nick(s.id))}</b><div class="st" role="img" aria-label="${esc(nick(s.id))}: ${KINDS.map(([k, nm]) => `${nm} ${s[k]}`).join(", ")}">${KINDS.filter(([k]) => s[k]).map(([k, nm]) => `<i class="k-${k}" style="flex:${s[k]} 1 0" data-tip="${esc(nick(s.id))} · ${nm}: ${s[k]} (${pct(s[k], s.holes)}%)"></i>`).join("")}</div><span class="num pob" title="Par or better">${pct(s.ea + s.bi + s.pa, s.holes)}%</span></div>`).join("")}
+  h += `<h3 class="sec">Scoring mix</h3><div class="card">${mix.map(s => `<div class="mix${s.id === ui.me ? " you" : ""}"><b>${esc(nick(s.id))}</b><div class="st" role="img" aria-label="${esc(nick(s.id))}: ${KINDS.map(([k, nm]) => `${nm} ${s[k]}`).join(", ")}">${KINDS.filter(([k]) => s[k]).map(([k, nm]) => `<i class="k-${k}" style="flex:${s[k]} 1 0" data-tip="${esc(nick(s.id))} · ${nm}: ${s[k]} (${pct(s[k], s.holes)}%)"></i>`).join("")}</div><span class="num pob" title="Par or better">${pct(s.ea + s.bi + s.pa, s.holes)}%</span></div>`).join("")}
     <div class="legend">${KINDS.map(([k, nm]) => `<span><i class="k-${k}"></i>${nm}</span>`).join("")}<span>% is par or better</span></div>
     <details class="how"><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th class="l">Player</th><th>Holes</th>${KINDS.map(([, nm]) => `<th>${nm}</th>`).join("")}</tr></thead><tbody>${mix.map(s => `<tr><td class="l">${esc(nick(s.id))}</td><td>${s.holes}</td>${KINDS.map(([k]) => `<td>${s[k]}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details></div>`;
 
   // averages by hole type and nine
   const cols = [["Par 3s", s => avg(s.pt[3])], ["Par 4s", s => avg(s.pt[4])], ["Par 5s", s => avg(s.pt[5])], ["Front 9", s => avg(s.fr) * 9], ["Back 9", s => avg(s.bk) * 9], ["Per 18", s => (s.g - s.par) / s.holes * 18]];
   const best = cols.map(([, f]) => { const v = rows.map(f).filter(Number.isFinite); return v.length > 1 ? Math.min(...v) : null; });
-  h += `<h3 class="sec">Where the strokes go</h3><div class="card scroll"><table><thead><tr><th class="l">Player</th>${cols.map(([n]) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${rows.slice().sort((a, b) => cols[5][1](a) - cols[5][1](b)).map(s => `<tr${s.id === ui.me ? ` class="me"` : ""}><td class="l"><b>${esc(nick(s.id))}</b></td>${cols.map(([, f], i) => { const v = f(s); return `<td>${Number.isFinite(v) ? `<span class="${best[i] != null && Math.abs(v - best[i]) < 1e-9 ? "best" : ""}">${f1(v)}</span>` : "–"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+  h += `<h3 class="sec">Where the strokes go</h3><div class="card scroll"><table><thead><tr><th class="l">Player</th>${cols.map(([n]) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${rows.slice().sort((a, b) => cols[5][1](a) - cols[5][1](b)).map(s => `<tr${s.id === ui.me ? ` class="you"` : ""}><td class="l"><b>${esc(nick(s.id))}</b></td>${cols.map(([, f], i) => { const v = f(s); return `<td>${Number.isFinite(v) ? `<span class="${best[i] != null && Math.abs(v - best[i]) < 1e-9 ? "best" : ""}">${f1(v)}</span>` : "–"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
     <p class="sub">Average to par. Par 3s, 4s and 5s are per hole, nines and 18 per round. Best in each column is in teal. The night par-3 course is left out of the par-3 average.</p>`;
 
   // low rounds (to par, since the courses' pars differ)
