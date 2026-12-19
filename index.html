@@ -77,7 +77,7 @@ nav .in{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto;p
 </style>
 <nav aria-label="Sections"><div class="in">
 <div class="tabs">
-<a href="#schedule">Schedule</a><a href="#scores">Scorecard</a><a href="#board">Leaderboard</a><a href="#bets">Bets</a><a href="#settle">Settle up</a><a href="#roster">Roster</a><a href="#champs">Champions</a>
+<a href="#schedule">Schedule</a><a href="#scores">Scorecard</a><a href="#board">Leaderboard</a><a href="#stats">Stats</a><a href="#bets">Bets</a><a href="#settle">Settle up</a><a href="#roster">Roster</a><a href="#champs">Champions</a>
 </div>
 <button class="me" id="me" data-act="me">Who are you?</button>
 </div></nav>
@@ -191,6 +191,25 @@ table.sc td.l{position:sticky;left:0;background:var(--panel);padding-right:10px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .acts.l{justify-content:flex-start;margin-top:10px}
 .g.ask{box-shadow:inset 0 0 0 2px var(--gold)}
+/* stats: good-to-bad scale, teal arms for under par, red arms for over, neutral par (checked for colorblind separation) */
+:root{--k-ea:light-dark(#0a6b65,#5fd6cb);--k-bi:light-dark(#52aba4,#2c8a83);--k-pa:light-dark(#d9d1c8,#4a423c);--k-bo:light-dark(#de7c5d,#b4593d);--k-db:light-dark(#a63a22,#f08a68)}
+.k-ea{background:var(--k-ea)}.k-bi{background:var(--k-bi)}.k-pa{background:var(--k-pa)}.k-bo{background:var(--k-bo)}.k-db{background:var(--k-db)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 14px}
+.tile{background:var(--panel);border-radius:14px;padding:12px 14px}.tile .num{font-size:42px}.tile b{display:block;font-size:15px}
+.aws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:0 0 14px}
+@media(max-width:600px){.awn{font-size:24px}.aw .sub{font-size:13px}}
+.aw{background:var(--panel);border-radius:14px;padding:12px 14px;border-top:4px solid var(--tq)}.aw.bad{border-top-color:var(--rock)}
+.awt{font-size:13px;font-weight:700;color:var(--mut)}.awn{font:700 30px/1.05 "Barlow Condensed",Inter,sans-serif;margin:4px 0 2px}.awv{font-weight:600}
+.mix{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;align-items:center;gap:10px;min-height:40px}
+.mix .st{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden}.mix .st i{display:block;min-width:3px}
+.mix .pob{font-size:22px;text-align:right}.mix.me b,tr.me td.l b{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.best{color:var(--tq);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 14px}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.hl:last-child{border-bottom:0}.hl .num{font-size:24px}
+ul.bl{list-style:none;margin:0;padding:0}ul.bl li{padding:7px 0;border-bottom:1px solid var(--line)}ul.bl li:last-child{border-bottom:0}
+ul.bl .kd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 9px;border-radius:8px;max-width:260px}#tip[hidden]{display:none}
 .mybets{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px}.mybets>.hd{font-size:13px;color:var(--mut);font-weight:700}
 .card>.mybets{margin:0}
 .mb{padding:8px 0;border-top:1px solid var(--line)}.mb:first-of-type{border-top:0}
@@ -755,7 +774,7 @@ function transfers(L) {
 }
 
 /* ---------- UI state ---------- */
-const TABS = ["schedule", "scores", "board", "bets", "settle", "roster", "champs"];
+const TABS = ["schedule", "scores", "board", "stats", "bets", "settle", "roster", "champs"];
 const ui = Object.assign({ tab: "schedule", rid: "", gi: 0, mode: "hole", hole: 0, brid: "", me: "" }, (() => { try { return JSON.parse(lsGet(LSUI) || "{}"); } catch { return {}; } })());
 const commish = () => lsGet("fh27-commish") === "1";
 const saveUi = () => lsSet(LSUI, JSON.stringify(ui));
@@ -892,6 +911,118 @@ function viewBoard() {
   const rp = rankLabels(rr.filter(y => y.x.thru), y => y.x.ntp);
   h += `<div class="card scroll"><table><thead><tr><th>Pos</th><th class="l">Player</th><th>Thru</th><th>Gross</th><th>Net</th><th>Net to par</th></tr></thead><tbody>${rr.map((y, i) => `<tr><td>${y.x.thru ? rp[i] : "–"}</td><td class="l"><b>${esc(y.p.name)}</b> <span class="sub">${fh(y.ph)}</span></td><td>${y.x.thru ? (y.x.thru === 18 ? "F" : y.x.thru) : "–"}</td><td>${y.x.thru ? y.x.g : "–"}</td><td>${y.x.thru ? y.x.n : "–"}</td><td><b>${y.x.thru ? fp(y.x.ntp) : "–"}</b></td></tr>`).join("")}</tbody></table></div>
     <p class="sub">${esc(c.name)} · Net uses each player's playing handicap for the tees in Round setup.</p>`;
+  return h;
+}
+/* ---------- stats: everything comes from the scorecards, so it updates live as scores come in ---------- */
+const f1 = v => Math.abs(v) < 0.05 ? "E" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1);
+const KINDS = [["ea", "Eagle or better"], ["bi", "Birdie"], ["pa", "Par"], ["bo", "Bogey"], ["db", "Double or worse"]];
+const holeName = (rid, h) => `#${h + 1} ${C[R(rid).c].name}`;
+function statsData(rids) {
+  const ps = players(), S = {}, holes = {}, birdies = [];
+  ps.forEach(p => S[p.id] = { id: p.id, holes: 0, g: 0, par: 0, net: 0, ea: 0, bi: 0, pa: 0, bo: 0, db: 0, streak: 0, sAt: null, bbN: 0, bbY: 0, fr: [0, 0], bk: [0, 0], pt: { 3: [0, 0], 4: [0, 0], 5: [0, 0] }, won: 0, worst: null, rounds: [] });
+  rids.forEach(rid => {
+    const r = R(rid), c = C[r.c], card = {}; ps.forEach(p => card[p.id] = sc(rid, p.id));
+    for (let h = 0; h < 18; h++) {
+      const vals = ps.map(p => card[p.id][h]).filter(v => v != null); if (!vals.length) continue;
+      const o = holes[r.c + h] || (holes[r.c + h] = { rid, h, par: c.par[h], hcp: c.hcp[h], n: 0, d: 0 });
+      vals.forEach(v => { o.n++; o.d += v - c.par[h]; });
+      const lo = Math.min(...vals); if (vals.length > 1 && vals.filter(v => v === lo).length === 1) S[ps.find(p => card[p.id][h] === lo).id].won++;   // only one with the low score
+    }
+    ps.forEach(p => {
+      const s = S[p.id], a = card[p.id], hc = ph(rid, p.id); let run = 0, from = 0;
+      a.forEach((v, h) => {
+        if (v == null) { run = 0; return; }
+        const par = c.par[h], d = v - par;
+        s.holes++; s.g += v; s.par += par; s.net += v - strokes(hc, c.hcp[h]) - par;
+        s[d <= -2 ? "ea" : d === -1 ? "bi" : d === 0 ? "pa" : d === 1 ? "bo" : "db"]++;
+        if (d < 0) birdies.push({ pid: p.id, rid, h, v, par, d });
+        const side = h < 9 ? s.fr : s.bk; side[0] += d; side[1]++;
+        if (!c.night && s.pt[par]) { s.pt[par][0] += d; s.pt[par][1]++; }   // the night par-3 layout would swamp par-3 averages
+        if (!s.worst || d > s.worst.d || (d === s.worst.d && v > s.worst.v)) s.worst = { v, d, par, rid, h };
+        if (d <= 0) { if (!run) from = h; if (++run > s.streak) { s.streak = run; s.sAt = { rid, from, to: h }; } } else run = 0;
+        if (h > 0 && a[h - 1] != null && a[h - 1] - c.par[h - 1] >= 1) { s.bbN++; if (d <= 0) s.bbY++; }
+      });
+      const x = stat(rid, p.id); if (x.thru === 18) s.rounds.push({ rid, id: p.id, g: x.g, gtp: x.gtp, ntp: x.ntp });
+    });
+  });
+  return { S, holes: Object.values(holes), birdies };
+}
+function topOf(rows, key, low) {
+  const ok = rows.filter(r => Number.isFinite(key(r))); if (!ok.length) return null;
+  const best = low ? Math.min(...ok.map(key)) : Math.max(...ok.map(key)), top = ok.filter(r => Math.abs(key(r) - best) < 1e-9);
+  const next = ok.filter(r => !top.includes(r)).sort((a, b) => low ? key(a) - key(b) : key(b) - key(a))[0];
+  return { top, val: best, next };
+}
+function viewStats() {
+  const rids = ui.srid ? [ui.srid] : ROUNDS.map(r => r.id), D = statsData(rids), rows = Object.values(D.S).filter(s => s.holes);
+  let h = `<div class="h"><div><h2>Stats</h2><div class="sub">Straight from the scorecards, so everything updates live as scores come in. Gross scores unless it says net.</div></div></div>
+    <div class="chips" role="group" aria-label="Rounds"><button class="chip" data-act="srid" data-r="" aria-pressed="${!ui.srid}">Whole trip</button>${ROUNDS.map(r => `<button class="chip" data-act="srid" data-r="${r.id}" aria-pressed="${ui.srid === r.id}">R${r.n} ${esc(C[r.c].name)}</button>`).join("")}</div>`;
+  if (!rows.length) return h + `<div class="card empty">No scores ${ui.srid ? "for this round " : ""}yet. Stats light up as soon as the first hole is in.</div>`;
+  const tot = k => sum(rows.map(s => s[k])), holes = tot("holes"), ea = tot("ea"), birdies = tot("bi") + ea, dbl = tot("db");
+  const tile = (n, label, sub) => `<div class="tile"><div class="num">${n}</div><b>${label}</b><div class="sub">${sub}</div></div>`;
+  h += `<div class="tiles">${tile(holes, "holes played", `by ${rows.length} player${rows.length > 1 ? "s" : ""}`)}${tile(birdies, birdies === 1 ? "birdie" : "birdies", ea ? `including ${ea} eagle${ea > 1 ? "s" : ""}` : `and ${tot("pa")} pars`)}${tile(f1((tot("g") - tot("par")) / holes * 18), "group average", "gross to par per 18")}${tile(dbl, "doubles or worse", `${Math.round(dbl / holes * 100)}% of holes`)}</div>`;
+
+  // awards
+  const A = [], who = t => { const n = t.top.map(s => nick(s.id)); return esc(n.length > 1 ? n.slice(0, -1).join(", ") + " & " + n[n.length - 1] : n[0]); }, one = t => t.top.length === 1 ? t.top[0] : null;
+  const next = (t, f) => t.next ? `Next: ${esc(nick(t.next.id))}, ${f(t.next)}` : "";
+  const add = (title, t, val, sub, bad) => { if (t) A.push(`<div class="aw${bad ? " bad" : ""}"><div class="awt">${title}</div><div class="awn">${who(t)}</div><div class="awv">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`); };
+  const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`, avg = ([t, n]) => n ? t / n : NaN;
+  let t = topOf(rows.filter(s => s.bi + s.ea), s => s.bi + s.ea);
+  add("Birdie machine", t, t && `${pl(t.val, "birdie")}${one(t)?.ea ? `, ${pl(one(t).ea, "eagle")} among them` : ""}`, t && next(t, s => s.bi + s.ea));
+  t = topOf(rows.filter(s => s.streak >= 3), s => s.streak);
+  add("Hot streak", t, t && `${t.val} holes in a row at par or better`, t && (one(t) ? `R${R(one(t).sAt.rid).n} ${esc(C[R(one(t).sAt.rid).c].name)}, holes ${one(t).sAt.from + 1}–${one(t).sAt.to + 1}` : ""));
+  t = topOf(rows.filter(s => s.bbN >= 4), s => s.bbY / s.bbN);
+  add("Bounce-back king", t, t && `${Math.round(t.val * 100)}% bounce-backs`, t && (one(t) ? `Par or better right after a bogey ${one(t).bbY} of ${one(t).bbN} times` : ""));
+  t = topOf(rows.filter(s => s.fr[1] >= 9 && s.bk[1] >= 9), s => (avg(s.fr) - avg(s.bk)) * 9);
+  if (t && t.val > 0.05) add("The closer", t, `${t.val.toFixed(1)} strokes better on back nines`, "Per nine, compared with his front nines");
+  t = topOf(rows.filter(s => s.pt[5][1] >= 4), s => avg(s.pt[5]), true);
+  add("Par-5 feaster", t, t && `${f1(t.val)} per par 5`, t && next(t, s => f1(avg(s.pt[5]))));
+  t = topOf(rows.filter(s => s.pt[3][1] >= 4), s => avg(s.pt[3]), true);
+  add("Par-3 sniper", t, t && `${f1(t.val)} per par 3`, t && next(t, s => f1(avg(s.pt[3]))));
+  t = topOf(rows.filter(s => s.holes >= 9), s => s.net / s.holes * 18, true);
+  add("Beating his handicap", t, t && `${f1(t.val)} net per 18`, t && next(t, s => f1(s.net / s.holes * 18)));
+  t = topOf(rows.filter(s => s.holes >= 18), s => s.db / s.holes * 18, true);
+  add("Steady Eddie", t, t && `${t.val.toFixed(1)} doubles or worse per 18`, t && "Fewest big numbers");
+  t = topOf(rows.filter(s => s.won), s => s.won);
+  add("Hole hog", t, t && `${pl(t.val, "hole")} won outright`, "The only one with the low score on the hole");
+  t = topOf(rows.filter(s => s.worst?.d >= 2), s => s.worst.d * 100 + s.worst.v);
+  if (t) { const w = t.top[0].worst; add(w.v >= 8 && w.d >= 3 ? "Snowman of the trip" : "Biggest number", t, `${w.v} on a par ${w.par}`, t.top.length === 1 ? `${esc(holeName(w.rid, w.h))}, R${R(w.rid).n}` : t.top.map(s => `${esc(nick(s.id))} on ${esc(holeName(s.worst.rid, s.worst.h))}`).join(" · "), true); }
+  if (A.length) h += `<h3 class="sec">Awards</h3><div class="aws">${A.join("")}</div><p class="sub" style="margin-top:-6px">Awards need a few holes to qualify, like 4 par 5s for Par-5 feaster.</p>`;
+
+  // scoring mix: one stacked bar per player, good to bad
+  const pob = s => (s.ea + s.bi + s.pa) / s.holes, mix = rows.slice().sort((a, b) => pob(b) - pob(a));
+  const pct = (n, d) => Math.round(n / d * 100);
+  h += `<h3 class="sec">Scoring mix</h3><div class="card">${mix.map(s => `<div class="mix${s.id === ui.me ? " me" : ""}"><b>${esc(nick(s.id))}</b><div class="st" role="img" aria-label="${esc(nick(s.id))}: ${KINDS.map(([k, nm]) => `${nm} ${s[k]}`).join(", ")}">${KINDS.filter(([k]) => s[k]).map(([k, nm]) => `<i class="k-${k}" style="flex:${s[k]} 1 0" data-tip="${esc(nick(s.id))} · ${nm}: ${s[k]} (${pct(s[k], s.holes)}%)"></i>`).join("")}</div><span class="num pob" title="Par or better">${pct(s.ea + s.bi + s.pa, s.holes)}%</span></div>`).join("")}
+    <div class="legend">${KINDS.map(([k, nm]) => `<span><i class="k-${k}"></i>${nm}</span>`).join("")}<span>% is par or better</span></div>
+    <details class="how"><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th class="l">Player</th><th>Holes</th>${KINDS.map(([, nm]) => `<th>${nm}</th>`).join("")}</tr></thead><tbody>${mix.map(s => `<tr><td class="l">${esc(nick(s.id))}</td><td>${s.holes}</td>${KINDS.map(([k]) => `<td>${s[k]}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details></div>`;
+
+  // averages by hole type and nine
+  const cols = [["Par 3s", s => avg(s.pt[3])], ["Par 4s", s => avg(s.pt[4])], ["Par 5s", s => avg(s.pt[5])], ["Front 9", s => avg(s.fr) * 9], ["Back 9", s => avg(s.bk) * 9], ["Per 18", s => (s.g - s.par) / s.holes * 18]];
+  const best = cols.map(([, f]) => { const v = rows.map(f).filter(Number.isFinite); return v.length > 1 ? Math.min(...v) : null; });
+  h += `<h3 class="sec">Where the strokes go</h3><div class="card scroll"><table><thead><tr><th class="l">Player</th>${cols.map(([n]) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${rows.slice().sort((a, b) => cols[5][1](a) - cols[5][1](b)).map(s => `<tr${s.id === ui.me ? ` class="me"` : ""}><td class="l"><b>${esc(nick(s.id))}</b></td>${cols.map(([, f], i) => { const v = f(s); return `<td>${Number.isFinite(v) ? `<span class="${best[i] != null && Math.abs(v - best[i]) < 1e-9 ? "best" : ""}">${f1(v)}</span>` : "–"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="sub">Average to par. Par 3s, 4s and 5s are per hole, nines and 18 per round. Best in each column is in teal. The night par-3 course is left out of the par-3 average.</p>`;
+
+  // low rounds (to par, since the courses' pars differ)
+  const rr = rows.flatMap(s => s.rounds);
+  if (rr.length) {
+    const line = (x, net) => `<div class="hl"><span><b>${esc(nick(x.id))}</b> <span class="sub">R${R(x.rid).n} ${esc(C[R(x.rid).c].name)}</span></span><span class="num">${net ? fp(x.ntp) : `${x.g} <span class="sub">${fp(x.gtp)}</span>`}</span></div>`;
+    h += `<h3 class="sec">Low rounds</h3><div class="two"><div class="card"><div class="awt">Gross, to par</div>${rr.slice().sort((a, b) => a.gtp - b.gtp).slice(0, 5).map(x => line(x)).join("")}</div><div class="card"><div class="awt">Net, to par</div>${rr.slice().sort((a, b) => a.ntp - b.ntp).slice(0, 5).map(x => line(x, true)).join("")}</div></div>`;
+  }
+
+  // the holes themselves
+  const hs = D.holes.filter(o => o.n >= Math.min(3, rows.length)).map(o => ({ ...o, a: o.d / o.n }));
+  if (hs.length >= 4) {
+    const line = o => `<div class="hl"><span><b>${esc(holeName(o.rid, o.h))}</b><br><span class="sub">Par ${o.par} · rated ${o.hcp} of 18 · ${o.n} scores</span></span><span class="num">${f1(o.a)}</span></div>`;
+    h += `<h3 class="sec">Toughest and easiest holes</h3><div class="two"><div class="card"><div class="awt">Played hardest</div>${hs.slice().sort((a, b) => b.a - a.a).slice(0, 5).map(line).join("")}</div><div class="card"><div class="awt">Played easiest</div>${hs.slice().sort((a, b) => a.a - b.a).slice(0, 5).map(line).join("")}</div></div>
+      <p class="sub">Average score to par for everyone who's played it. "Rated" is the course's own difficulty ranking, 1 being hardest.</p>`;
+  }
+
+  // birdie log
+  const bl = D.birdies.sort((a, b) => (a.v === 1 ? 0 : 1) - (b.v === 1 ? 0 : 1) || R(b.rid).n - R(a.rid).n || b.h - a.h);
+  if (bl.length) {
+    const li = x => `<li><span class="kd ${x.d <= -2 ? "k-ea" : "k-bi"}"></span><b>${esc(nick(x.pid))}</b> ${x.v === 1 ? "<b>hole-in-one</b>" : x.d <= -3 ? "albatross" : x.d === -2 ? "eagle" : "birdie"} on ${esc(holeName(x.rid, x.h))} <span class="sub">${x.v} on a par ${x.par} · R${R(x.rid).n}</span></li>`;
+    h += `<h3 class="sec">Birdie log</h3><div class="card"><ul class="bl">${bl.slice(0, 8).map(li).join("")}</ul>${bl.length > 8 ? `<details class="how"><summary>Show all ${bl.length}</summary><ul class="bl">${bl.slice(8).map(li).join("")}</ul></details>` : ""}</div><p class="sub">Aces first, then latest round first.</p>`;
+  }
   return h;
 }
 function chipsMoney(m, proj) {
@@ -1290,6 +1421,7 @@ const A = {
     ps.forEach((p, i) => { const round = Math.floor(i / d.tn), k = i % d.tn; d.of[p.id] = round % 2 ? d.tn - 1 - k : k; });
     roundForm(rid, d); toast("Teams balanced by handicap");
   },
+  srid: d => { ui.srid = d.r || ""; render(); },
   brid: d => { ui.brid = d.r; render(); },
   addgame: d => gamePicker(d.r),
   gpick: d => gameForm(d.r, d.t, !!d.side),
@@ -1365,6 +1497,7 @@ const A = {
 document.addEventListener("click", e => {
   if (e.target === M) return closeModal();
   if (e.target.closest("#sbn") && $("sbn").dataset.r) { ui.rid = $("sbn").dataset.r; ui.mode = "hole"; }
+  const tp = e.target.closest("[data-tip]"); if (tp) showTip(tp, e); else tipEl.hidden = true;
   const vp = e.target.closest("a.vpay"); if (vp) { opened.add(vp.dataset.k); setTimeout(render, 400); return; }   // let the link open Venmo, then nudge "Mark paid"
   const el = e.target.closest("[data-act]"); if (!el) return;
   const f = A[el.dataset.act]; if (f) { e.preventDefault(); f(el.dataset, el); }
@@ -1482,6 +1615,11 @@ function changeLog(rid) {
   return `<h3 class="sec">Score changes</h3><div class="card"><ul class="log">${L.slice(0, 8).map(row).join("")}</ul>${L.length > 8 ? `<details class="how"><summary>Show all ${L.length}</summary><ul class="log">${L.slice(8).map(row).join("")}</ul></details>` : ""}</div>
     <p class="sub">Changes to a score that was already in. Fixing a score within 2 minutes of entering it doesn't count.</p>`;
 }
+/* One shared tooltip for chart marks: hover with a mouse, tap on a phone. */
+const tipEl = Object.assign(document.createElement("div"), { id: "tip", hidden: true }); tipEl.setAttribute("role", "tooltip"); document.body.appendChild(tipEl);
+function showTip(t, e) { tipEl.textContent = t.dataset.tip; tipEl.hidden = false; tipEl.style.left = Math.max(8, Math.min(innerWidth - tipEl.offsetWidth - 8, e.clientX - tipEl.offsetWidth / 2)) + "px"; tipEl.style.top = Math.max(8, e.clientY - tipEl.offsetHeight - 12) + "px"; }
+document.addEventListener("pointermove", e => { const t = e.target.closest?.("[data-tip]"); if (t && e.pointerType === "mouse") showTip(t, e); else if (e.pointerType === "mouse") tipEl.hidden = true; });
+addEventListener("scroll", () => { tipEl.hidden = true; }, { passive: true });
 function setPress(gid, pid, fn, msg) {
   const g = Store.get("game:" + gid); if (!g) return;
   const presses = (g.presses || []).map(p => p.id === pid ? fn(p) : p).filter(Boolean);
@@ -1507,7 +1645,7 @@ function render() {
   sbn.dataset.r = !mine.length && prs.length ? prs[0].g.round : "";
   $("nx").textContent = nextUp();
   if (!Store.ok) { view.innerHTML = `<div class="card note">Can't reach the shared scorebook. Check your signal, then <button class="btn sm" onclick="location.reload()">Try again</button></div>`; return; }
-  view.innerHTML = ({ schedule: viewSchedule, scores: viewScores, board: viewBoard, bets: viewBets, settle: viewSettle, roster: viewRoster, champs: viewChamps }[ui.tab] || viewSchedule)();
+  view.innerHTML = ({ schedule: viewSchedule, scores: viewScores, board: viewBoard, stats: viewStats, bets: viewBets, settle: viewSettle, roster: viewRoster, champs: viewChamps }[ui.tab] || viewSchedule)();
   saveUi();
 }
 let raf = 0; Store.subs.add(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); });
