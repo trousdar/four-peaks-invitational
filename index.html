@@ -81,12 +81,18 @@ a{color:var(--tq)}
 <span class="nx" id="nx"></span>
 </div>
 </div>
+<button class="how2 how2-h" data-act="howto" aria-label="Instructions, a one-minute video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--rock)"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg>Instructions</button>
 </header>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto;padding:0 max(8px,3vw)}
 .brand{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}.brand svg{width:32px;height:32px}
+.how2{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px 6px 9px;font-size:14px;font-weight:600;min-height:40px}
+.how2 svg{width:18px;height:18px;flex:none}
+.how2-h{display:none}
+@media(max-width:600px){nav .how2{display:none}.hero .how2-h{display:inline-flex;position:absolute;right:max(12px,3vw);bottom:12px;min-height:38px;background:#fff7e2;color:#2a1009;border-color:#4f1b11;box-shadow:0 2px 8px rgba(42,16,9,.25)}.hero .how2-h svg{position:static;inset:auto;width:18px;height:18px}.hero .how2-h svg circle{fill:#7d311f}}
+.howv{display:block;margin:6px auto 10px;height:min(66vh,620px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#2a1009}
 .tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;padding:14px 12px 11px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
@@ -102,6 +108,7 @@ nav .in{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto;p
 <div class="tabs">
 <a href="#schedule">Schedule</a><a href="#scores">Scorecard</a><a href="#board">Leaderboard</a><a href="#stats">Stats</a><a href="#bets">Bets</a><a href="#settle">Settle up</a><a href="#roster">Roster</a><a href="#champs">Champions</a>
 </div>
+<button class="how2" data-act="howto" aria-label="Instructions, a one-minute video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--rock)"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg>Instructions</button>
 <button class="me" id="me" data-act="me">Who are you?</button>
 </div></nav>
 <div id="banner" class="banner" hidden></div>
@@ -1331,9 +1338,20 @@ function mePin(pid) {
     <p class="sub">${set ? "It stops anyone else from accepting bets, pressing or signing off as you. This phone remembers you, so you only type it once. If you forget it, the commissioner can reset it." : "This phone remembers you after this. Not you? Go back and pick your own name."}</p>
     <div class="acts"><button type="button" class="btn alt" data-act="meback">Back</button><button class="btn">${set ? "Save PIN" : "That's me"}</button></div></form>`);
 }
+/* The one-minute instructions video, kept on the site beside the app (how-to.mp4). */
+const HOWTO = "how-to.mp4", HOWTO_LIVE = "https://trousdar.github.io/four-peaks-invitational/how-to.mp4", HOWTO_APP = "https://trousdar.github.io/four-peaks-invitational/#howto";
+function howto() {
+  modal(`<h3>Instructions</h3><p class="sub">A one-minute tour, with sound.</p>
+    <video class="howv" id="howv" src="${HOWTO}" poster="how-to-poster.jpg" controls playsinline preload="metadata"></video>
+    <p class="sub" style="text-align:center">Share it: <a href="${HOWTO_LIVE}">${HOWTO_LIVE.replace("https://", "")}</a></p>
+    <div class="acts"><button class="btn alt" data-act="howclose">Close</button></div>`);
+  const v = $("howv"); if (!v) return;
+  v.addEventListener("error", () => { v.outerHTML = `<p class="card note">The video plays on the live site: <a href="${HOWTO_LIVE}">open it here</a>.</p>`; }, { once: true });
+  v.play?.().catch(() => {});
+}
 function pickMe(then) {
   if (then !== undefined) afterMe = then || null;
-  modal(`<svg class="mlogo" viewBox="0 0 240 240" aria-hidden="true"><use href="#fpM"/></svg><h3>Who are you?</h3><p class="sub">Pick your name, then enter your 4-digit PIN (or set one the first time). It shows your balance and keeps anyone else from accepting bets as you.</p><div class="mepick">${players().map(p => `<button class="btn alt" data-act="setme" data-p="${p.id}">${esc(p.name)}</button>`).join("")}</div><div class="acts"><button class="btn alt" data-act="close">Close</button></div>`);
+  modal(`<svg class="mlogo" viewBox="0 0 240 240" aria-hidden="true"><use href="#fpM"/></svg><h3>Who are you?</h3><p class="sub">Pick your name, then enter your 4-digit PIN (or set one the first time). It shows your balance and keeps anyone else from accepting bets as you.</p><p style="margin:-4px 0 12px"><button class="lnk" data-act="howto">New here? Watch the one-minute instructions</button></p><div class="mepick">${players().map(p => `<button class="btn alt" data-act="setme" data-p="${p.id}">${esc(p.name)}</button>`).join("")}</div><div class="acts"><button class="btn alt" data-act="close">Close</button></div>`);
 }
 const GAMES = [
   { t: "nassau", g: "Classic", who: "2–4", n: "Nassau", d: "Three bets in one: front 9, back 9 and overall. 1 vs 1 or 2 vs 2 best ball. The side that's down can press from the scorecard, or turn on auto-press." },
@@ -1485,6 +1503,8 @@ const A = {
   me: () => pickMe(null),
   meback: () => pickMe(),
   setme: d => authed(d.p) ? signIn(d.p) : mePin(d.p),
+  howto: () => howto(),
+  howclose: () => { closeModal(); if (Store.ok && !ui.me) pickMe(); },
   pinreset: d => ask(`Reset ${esc(nick(d.p))}'s PIN?`, `${esc(nick(d.p))} sets a new one the next time he picks his name.`, "Reset PIN", () => { const p = P(d.p); if (!p) return; const { pin, ...rest } = p; Store.set("player:" + p.id, rest); toast("PIN reset"); }),
   commish: () => { if (commish()) { lsSet("fh27-commish", ""); render(); toast("Commissioner mode off"); } else pinForm(); },
   rid: d => { ui.rid = d.r; const s = rset(d.r); ui.hole = firstOpen(d.r, viewIds(R(d.r), s)); render(); },
@@ -1735,7 +1755,7 @@ function render() {
   saveUi();
 }
 let raf = 0; Store.subs.add(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); });
-function go() { const h = location.hash.slice(1); if (TABS.includes(h) && h !== ui.tab) { ui.tab = h; render(); if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop }); } }
+function go() { const h = location.hash.slice(1); if (h === "howto") { history.replaceState(null, "", "#" + ui.tab); return howto(); } if (TABS.includes(h) && h !== ui.tab) { ui.tab = h; render(); if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop }); } }
 addEventListener("hashchange", go);
 addEventListener("storage", e => { if (e.key === LS && Store.mode === "local") { try { Store.d = JSON.parse(e.newValue || "{}"); } catch {} Store.emit(); } });
 async function start(snap) {
@@ -1751,7 +1771,8 @@ async function start(snap) {
   if (ui.me && !authed(ui.me)) ui.me = "";
   if (Store.ok) ROUNDS.forEach(r => { const s = Store.get("round:" + r.id); if (s?.locked) freeze(r.id); else freezeIfDone(r.id); });
   render();
-  if (Store.ok && !ui.me) pickMe();
+  if (h === "howto") { history.replaceState(null, "", "#" + ui.tab); howto(); }
+  else if (Store.ok && !ui.me) pickMe();
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ ...ui }));
