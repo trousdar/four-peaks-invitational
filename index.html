@@ -121,6 +121,12 @@ td.l,th.l{text-align:left}
 .rnd .fee .sub{font-weight:400}
 .rnd.night{background:#241a2c;color:#f6ecff}
 .rnd.night .sub{color:#cdbfd9}.rnd.night a{color:#ffd496}
+.wx{grid-column:1/-1;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.rnd.night .wx{border-top-color:#4a3a58}
+.wxt{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:16px}
+.wxc{display:inline-flex;align-items:center;gap:6px}.wxc .num{font-size:24px}
+.wxi{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wxi.sun{color:var(--gold)}.wxi.cld{color:var(--mut)}.wxi.rain{color:var(--tq)}.wxi.storm{color:var(--rock)}.wxi.moon{color:#cdbfd9}
+.wx .tip{font-weight:600}
 @media(max-width:560px){.rnd{grid-template-columns:minmax(0,1fr) auto}.rnd .tm{grid-column:1/-1}}
 .tot{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end}
 .tot .num{font-size:44px}
@@ -310,6 +316,13 @@ const ROUNDS = [
   {id:"r4",n:4,day:1,c:"grass",times:["5:40 PM","5:50 PM"],start:"2027-01-09T17:40:00-07:00",fee:121,note:"Night golf under the lights, par-3 layout"},
   {id:"r5",n:5,day:2,c:"firerock",times:["12:51 PM","1:00 PM","1:09 PM"],start:"2027-01-10T12:51:00-07:00",fee:200,span:"12:51–1:09 PM",note:"3 tee times"}
 ];
+
+/* Weather. Each course uses its town's forecast point. Until a round is inside the forecast range (16 days),
+   it shows typical conditions: averages for Jan 6–12 over 2016–2025 at that spot and time of day,
+   worked out once from Open-Meteo's historical archive (tee = at the first tee time, fin = around the finish). */
+const WX_AT = { fh: [33.6117, -111.7174], fm: [33.6367, -111.6746], tempe: [33.4148, -111.9093] };
+const WX_LOC = { sunridge: "fh", eagle: "fh", firerock: "fh", cholla: "fm", grass: "tempe" };
+const WX_TYP = { r1: { tee: 43, fin: 59, wind: 5, rain: 9 }, r2: { tee: 62, fin: 57, wind: 5, rain: 9 }, r3: { tee: 53, fin: 62, wind: 4, rain: 13 }, r4: { tee: 58, fin: 54, wind: 5, rain: 3 }, r5: { tee: 61, fin: 60, wind: 5, rain: 10 } };
 
 const view = document.getElementById("view"), nav = document.querySelector("nav");
 /* ---------- helpers ---------- */
@@ -792,7 +805,53 @@ function firstOpen(rid, ids) { for (let h = 0; h < 18; h++) if (ids.some(id => s
 function viewIds(r, s) { if (ui.gi < 0) return s.groups.flat(); if (ui.gi >= s.groups.length) ui.gi = 0; return s.groups[ui.gi] || []; }
 
 /* ---------- views ---------- */
+const WXK = "fh27-wx", wxDur = r => C[r.c].night ? 2.5 : 4.5;   // hours for a round; the night par-3 course plays fast
+const hrOf = t => { const [, h, m, ap] = t.match(/(\d+):(\d+)\s*(AM|PM)/i); return (+h % 12) + (/pm/i.test(ap) ? 12 : 0) + m / 60; };
+const clock = x => { const t = Math.round(x * 12) / 12, h = Math.floor(t), m = Math.round((t - h) * 60); return `${(h % 12) || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`; };
+const WMO = c => c <= 1 ? ["sun", c ? "Mostly sunny" : "Sunny"] : c === 2 ? ["pc", "Partly cloudy"] : c === 3 ? ["cld", "Cloudy"] : c <= 48 ? ["cld", "Fog"] : c <= 57 ? ["rain", "Drizzle"] : c <= 67 ? ["rain", c === 65 ? "Heavy rain" : c === 61 ? "Light rain" : "Rain"] : c <= 77 ? ["cld", "Snow"] : c <= 82 ? ["rain", "Showers"] : c <= 86 ? ["cld", "Snow showers"] : ["storm", "Thunderstorms"];
+const ICON = {
+  sun: `<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>`,
+  moon: `<path d="M18.5 14.5A7 7 0 0 1 9.5 5.5a7 7 0 1 0 9 9z"/>`,
+  cld: `<path d="M7 18.5h10a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.7 12 3.3 3.3 0 0 0 7 18.5z"/>`,
+  pc: `<path d="M8.5 3.5v1.5M3.5 8.5H5M5 5l1 1M12 5l-1 1"/><path d="M5.6 10.6a3.3 3.3 0 1 1 5.9-2.4"/><path d="M8 19.5h9a3.4 3.4 0 0 0 .4-6.8A5 5 0 0 0 7.8 13.7 2.9 2.9 0 0 0 8 19.5z"/>`,
+  rain: `<path d="M7 14.5h10a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.7 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/>`,
+  storm: `<path d="M7 14.5h10a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.7 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M12.5 15l-2 3.5h3l-2 3.5"/>`
+};
+const wxIcon = (kind, night) => { const k = night && (kind === "sun" || kind === "pc") ? "moon" : kind; return `<svg class="wxi ${k === "pc" ? "sun" : k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`; };
+function wxLoad() {
+  // live forecast only where the page may reach other sites (the shared site), only near and during the trip, at most hourly
+  if (Store.mode !== "live") return;
+  const now = Date.now(), first = Date.parse(ROUNDS[0].start), last = Date.parse(ROUNDS[ROUNDS.length - 1].start), c = jget(WXK);
+  if (now > last + 6 * 36e5 || first - now > 17 * 864e5 || wxLoad.busy || (c && now - c.at < 36e5)) return;
+  wxLoad.busy = true;
+  const ks = Object.keys(WX_AT), days = new Set(ROUNDS.map(r => r.start.slice(0, 10)));
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ks.map(k => WX_AT[k][0]).join(",")}&longitude=${ks.map(k => WX_AT[k][1]).join(",")}&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FPhoenix&forecast_days=16`)
+    .then(r => r.json()).then(j => {
+      const arr = Array.isArray(j) ? j : [j]; if (!arr[0]?.hourly) throw new Error("no forecast");
+      const data = {};
+      ks.forEach((k, i) => { const H = arr[i].hourly, out = {}; H.time.forEach((t, n) => { if (days.has(t.slice(0, 10))) out[t] = [H.temperature_2m[n], H.apparent_temperature[n], H.precipitation_probability[n], H.weather_code[n], H.wind_speed_10m[n], H.wind_gusts_10m[n]]; }); data[k] = out; });
+      lsSet(WXK, JSON.stringify({ at: Date.now(), data })); if (ui.tab === "schedule") render();
+    }).catch(() => {}).finally(() => { wxLoad.busy = false; });
+}
+function wxRow(r) {
+  const date = r.start.slice(0, 10), t0 = Date.parse(r.start); if (Date.now() > t0 + 6 * 36e5) return "";
+  const tees = r.times.map(hrOf), fin = tees[tees.length - 1] + wxDur(r), night = h => h < 7.5 || h > 17.6;
+  const W = jget(WXK), H = W?.data?.[WX_LOC[r.c]], at = h => H?.[`${date}T${String(Math.floor(h)).padStart(2, "0")}:00`];
+  const temp = (h, i = 0) => { const a = at(h), b = at(Math.min(23, Math.floor(h) + 1)); return a && b ? a[i] + (b[i] - a[i]) * (h - Math.floor(h)) : a?.[i]; };
+  if (at(tees[0]) && at(fin)) {
+    const span = []; for (let h = Math.floor(tees[0]); h <= Math.ceil(fin); h++) if (at(h)) span.push(at(h));
+    const rain = Math.max(...span.map(x => x[2] ?? 0)), wind = Math.round(Math.max(...span.map(x => x[4]))), gust = Math.round(Math.max(...span.map(x => x[5]))), ft = temp(tees[0], 1), tt = temp(tees[0]);
+    const kinds = r.times.map((t, i) => { const [k, l] = WMO(at(tees[i])[3]), label = night(tees[i]) ? l.replace("sunny", "clear").replace("Sunny", "Clear") : l; return `<span class="wxc">${wxIcon(k, night(tees[i]))}<b>${t}</b><span class="num">${Math.round(temp(tees[i]))}°</span><span class="sub">${label}</span></span>`; }).join("");
+    const tip = tt < 50 ? "Cold start, bring a layer. " : C[r.c].night && temp(fin) < 55 ? "Gets chilly under the lights. " : rain >= 40 ? "Pack the rain gear. " : "";
+    return `<div class="wx"><div class="wxt">${kinds}</div><div class="sub"><span class="tip">${tip}</span>${Math.round(temp(fin))}° around ${clock(fin)} · wind up to ${wind} mph${gust >= wind + 8 ? `, gusts ${gust}` : ""} · ${rain}% chance of rain${Math.abs(ft - tt) >= 4 ? ` · feels like ${Math.round(ft)}° at the first tee` : ""}. Forecast updated ${esc(when(W.at))}.</div></div>`;
+  }
+  const T = WX_TYP[r.id]; if (!T) return "";
+  const avail = new Date(t0 - 16 * 864e5).toLocaleDateString([], { month: "short", day: "numeric" });
+  return `<div class="wx"><div class="wxt"><span class="wxc">${wxIcon("sun", night(tees[0]))}<b>Typical</b><span class="num">${T.tee}°</span><span class="sub">at ${r.times[0]}</span></span></div>
+    <div class="sub">${T.tee < 50 ? `<span class="tip">Cold start, bring a layer.</span> ` : ""}About ${T.fin}° by ${clock(fin)}. Light wind, around ${T.wind} mph. Rain on about ${T.rain}% of days this week in past years. The real forecast shows up here around ${avail}.</div></div>`;
+}
 function viewSchedule() {
+  wxLoad();
   const fees = ROUNDS.filter(r => r.fee).reduce((a, r) => a + r.fee, 0);
   let h = `<div class="h"><div><h2>Schedule</h2><div class="sub">Five rounds in three days. All times are Arizona time.</div></div></div>`;
   DAYS.forEach((d, i) => {
@@ -807,11 +866,13 @@ function viewSchedule() {
           <div class="sub">${s.teams.n ? "Teams: " + roundTeams(r.id).map(t => `${esc(t.name)} (${esc(t.ids.map(nick).join(", ") || "–")})`).join(" vs ") + " · " + esc(fmtTeams(s.teams)) : "Teams not set yet"}</div>
           <div class="sub">${gs.length ? gs.map(gameName).map(esc).join(" · ") : "Games not set yet"}${sb ? ` · ${sb} side bet${sb > 1 ? "s" : ""}` : ""}</div></div>
         <div class="fee">${r.fee ? (r.approx ? "~" : "") + dollars(r.fee) : "TBD"}<div class="sub">${r.approx ? "all-in" : "per player"}</div></div>
+        ${wxRow(r)}
       </div>`;
     });
     h += `</section>`;
   });
   h += `<div class="card tot"><div><div class="sub">Green fees per player</div><div class="num">${dollars(fees)}</div></div><div class="sub">All five rounds. Eagle Mountain is approximate.</div></div>`;
+  h += `<p class="sub">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. The live forecast refreshes about every hour once it's within range; typical weather is the 2016–2025 average for this week.</p>`;
   return h;
 }
 function viewScores() {
