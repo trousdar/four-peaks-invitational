@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Four Peaks Invitational (Copy)</title>
+<meta name="claude:search" content="A golf trip app for a three-day, five-round buddies trip in the Arizona desert. Players check the tee-time schedule, enter scores hole by hole, follow net and gross leaderboards, run side games like skins, Nassau and low-net pots, set up one-on-one side bets that every player in them accepts, post prop bets, and see who owes whom. Sunset desert header with saguaros over scorecard-style tables. A golf trip planner, live scorecard and betting ledger in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#15110f);--panel:light-dark(#f6efe5,#221b17);--line:light-dark(#e6dacb,#3b312a);--ink:light-dark(#22160f,#f4ece3);--mut:light-dark(#77675b,#b3a497);--rock:light-dark(#b2432a,#ea7a58);--rockbg:light-dark(#fbe3da,#3e1f16);--tq:light-dark(#0b7d76,#40cabf);--tqbg:light-dark(#d9f2ee,#113935);--gold:light-dark(#9a6a06,#e8b84c);--goldbg:light-dark(#fbefcf,#3a2e10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--tq)}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(200px,28vw,270px);overflow:hidden;background:#f0a35f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .t{position:relative;max-width:1100px;margin:0 auto;padding:22px max(16px,4vw) 0;color:#2a1009}
+.hero h1{font-size:clamp(40px,6.5vw,58px)}
+.hero p{margin:6px 0 0;font-weight:600;font-size:15px}
+.hero .nx{display:inline-block;margin-top:12px;background:#2a1009;color:#fff4e6;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.hero .nx:empty{display:none}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef9d5a"/><stop offset="1" stop-color="#fbdcaa"/></linearGradient>
+<linearGradient id="sunf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e2"/><stop offset="1" stop-color="#ffd496"/></linearGradient>
+<symbol id="sg" viewBox="-24 -70 48 70"><path d="M-5 0V-62a5 5 0 0 1 10 0V0Z M5-30h8v-18a4.5 4.5 0 0 1 9 0v22a4 4 0 0 1-4 4H5Z M-5-22h-8v-16a4.5 4.5 0 0 0-9 0v20a4 4 0 0 0 4 4h13Z"/></symbol>
+</defs>
+<rect width="1200" height="260" fill="url(#sky)"/>
+<circle cx="905" cy="132" r="58" fill="url(#sunf)"/>
+<path fill="#e3a070" d="M0 182L90 168L170 176L260 150L340 166L430 158L520 170L600 148L670 134L712 108L738 128L762 98L786 122L810 102L834 126L858 112L898 138L980 152L1060 142L1140 160L1200 154V260H0Z"/>
+<path fill="#c2643f" d="M0 208C110 190 210 180 330 194C440 206 520 178 640 186C760 194 860 206 980 188C1070 176 1140 182 1200 190V260H0Z"/>
+<path fill="#7d311f" d="M0 236C150 220 300 228 460 232C620 238 760 216 920 222C1040 226 1120 232 1200 226V260H0Z"/>
+<path fill="#6a2819" d="M920 222C1040 226 1120 232 1200 226V260H860Z" opacity=".5"/>
+<g fill="#4f1b11">
+<use href="#sg" x="56" y="164" width="44" height="70"/>
+<use href="#sg" x="1032" y="156" width="44" height="70"/>
+<use href="#sg" x="1112" y="186" width="28" height="44"/>
+</g>
+<line x1="978" y1="223" x2="978" y2="176" stroke="#4f1b11" stroke-width="3"/>
+<path d="M979.5 176l28 9-28 9z" fill="#0b7d76"/>
+</svg>
+<div class="t">
+<h1 id="tn">The Four Peaks Invitational</h1>
+<p>2027 · Jan 8–10 · Fountain Hills, Arizona</p>
+<span class="nx" id="nx"></span>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto;padding:0 max(8px,3vw)}
+.tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:14px 12px 11px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--rock)}
+.me{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;min-height:40px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner{font-size:14px;padding:8px max(16px,4vw);text-align:center;background:var(--goldbg)}
+.banner.err{background:var(--rockbg);color:var(--rock);font-weight:600}
+.sync{background:var(--rockbg);color:var(--rock);font-weight:600}.sync[hidden]{display:none}
+.sbn{display:block;text-decoration:none;background:var(--tqbg);color:var(--tq);font-weight:700;border-bottom:1px solid var(--line)}.sbn[hidden]{display:none}
+</style>
+<nav aria-label="Sections"><div class="in">
+<div class="tabs">
+<a href="#schedule">Schedule</a><a href="#scores">Scorecard</a><a href="#board">Leaderboard</a><a href="#bets">Bets</a><a href="#settle">Settle up</a><a href="#roster">Roster</a><a href="#champs">Champions</a>
+</div>
+<button class="me" id="me" data-act="me">Who are you?</button>
+</div></nav>
+<div id="banner" class="banner" hidden></div>
+<a id="sbn" class="banner sbn" href="#bets" hidden></a>
+<div id="sync" class="banner sync" role="status" hidden></div>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px max(16px,4vw) 72px}
+.h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin:6px 0 14px}
+.h h2{font-size:clamp(32px,4.5vw,42px)}
+.sub{color:var(--mut);font-size:14px}
+.sec{font-size:26px;margin:26px 0 10px}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin:0 0 14px}
+.card.note{background:var(--goldbg)}
+.empty{color:var(--mut)}
+.btn{border:0;border-radius:10px;background:var(--rock);color:#fff;font-weight:600;padding:10px 16px;min-height:44px}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:42px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--line);white-space:nowrap}
+.pill.tq{background:var(--tqbg);color:var(--tq)}.pill.rk{background:var(--rockbg);color:var(--rock)}.pill.gd{background:var(--goldbg);color:var(--gold)}
+.up{color:var(--tq)}.dn{color:var(--rock)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 120px}
+.row.tight>*{flex:0 0 auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;text-align:center;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.l,th.l{text-align:left}
+.lnk{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:36px}
+
+.day{margin:0 0 22px}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.dayh h3{font-size:28px}
+.rnd{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.rnd .tm{font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;line-height:1.1}
+.rnd .cn{font-weight:700;font-size:17px}
+.rnd .fee{text-align:right;font-weight:700;font-size:18px}
+.rnd .fee .sub{font-weight:400}
+.rnd.night{background:#241a2c;color:#f6ecff}
+.rnd.night .sub{color:#cdbfd9}.rnd.night a{color:#ffd496}
+@media(max-width:560px){.rnd{grid-template-columns:minmax(0,1fr) auto}.rnd .tm{grid-column:1/-1}}
+.tot{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end}
+.tot .num{font-size:44px}
+
+.hnav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;text-align:center}
+.hnav>button{height:56px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:26px}
+.hnav b{font-family:"Barlow Condensed",sans-serif;font-size:36px;display:block;line-height:1}
+.strip{display:flex;gap:6px;overflow-x:auto;margin:12px 0 4px;padding-bottom:6px}
+.strip button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.strip .done{background:var(--tqbg);border-color:var(--tq);color:var(--tq)}
+.strip .part{background:var(--goldbg);border-color:var(--gold)}
+.strip .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prow{list-style:none;margin:0;padding:0}
+.prow li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow li:last-child{border-bottom:0}
+.prow .pn b{font-size:18px}.prow .pn small{display:block;color:var(--mut);font-size:13px}
+.dots{color:var(--rock);letter-spacing:1px;font-size:12px;margin-left:6px;vertical-align:2px}
+.stp{display:flex;align-items:center;gap:6px;flex:none}
+.stp button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1}
+.stp .val{width:54px;height:54px;font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700}
+.next{width:100%;margin-top:12px}
+.stp.sm{display:inline-flex;gap:8px}.stp.sm button{width:38px;height:38px;font-size:20px;border-radius:10px}.stp.sm b{min-width:22px;text-align:center}
+input.ix{width:5.2em;min-height:40px;padding:6px 8px;text-align:center}
+td.fz{color:var(--mut)}
+.tt{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;vertical-align:2px;white-space:nowrap}
+.tt.t0{background:var(--tqbg);color:var(--tq)}.tt.t1{background:var(--rockbg);color:var(--rock)}.tt.t2{background:var(--goldbg);color:var(--gold)}.tt.t3{background:var(--line);color:var(--ink)}
+.tbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.tbi{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent}
+.tbi.lead{border-color:var(--tq)}
+.tbi .num{font-size:34px}.tbi .tt{align-self:flex-start}
+.pick3{display:grid;grid-template-columns:minmax(0,1fr) 8.5em 8.5em;gap:6px 8px;align-items:center}
+.pick3 .hd{font-size:13px;color:var(--mut);font-weight:600}
+.gl{margin:16px 0 4px}.gl .hd{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.gpick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:6px;min-height:44px}
+.gpick b{font-size:16px}.gpick .sub{grid-column:1/-1}
+.gdesc{margin:8px 0 0;font-size:15px}
+.hxs{display:grid;gap:10px;margin-top:12px}.hx{background:var(--bg);border-radius:12px;padding:10px 12px}.hx .hd{font-size:14px;margin-bottom:4px}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:4px 0 6px;padding:0}
+.chip.on{background:var(--tq);color:#fff;border-color:var(--tq)}
+.jr{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center}
+.how{margin-top:6px;font-size:14px}.how summary{cursor:pointer;color:var(--tq);font-weight:600;min-height:32px;display:flex;align-items:center}.how p{margin:4px 0 0}
+.champ{display:grid;grid-template-columns:clamp(110px,24vw,170px) minmax(0,1fr);gap:18px;align-items:center;padding:20px}
+.champ.won{background:var(--goldbg)}
+.champ .cn{font-size:clamp(34px,6vw,52px);margin:6px 0 4px}
+.peak{width:100%;height:auto;display:block}
+@media(max-width:480px){.champ{grid-template-columns:1fr}.peak{max-width:130px}}
+.sv{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:6px;padding:0 2px}
+.s-ea{background:var(--gold);color:#fff!important;border-radius:50%!important;border-color:var(--gold)!important}
+.s-bi{border:2px solid var(--tq)!important;border-radius:50%!important;color:var(--tq)}
+.s-bo{border:2px solid var(--rock)!important}
+.s-db{border:4px double var(--rock)!important;background:var(--rockbg)!important}
+table.sc td,table.sc th{padding:4px 3px;min-width:34px}
+table.sc tr.meta td{color:var(--mut);font-size:13px}
+table.sc td.l{position:sticky;left:0;background:var(--panel);padding-right:10px}
+.cell{position:relative;background:none;border:0;padding:2px;min-width:32px;min-height:36px}
+.cell i{position:absolute;top:-1px;right:-1px;font-size:9px;color:var(--rock);font-style:normal;letter-spacing:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend .sv{min-width:24px;height:24px;font-size:13px}
+
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
+.rh b{font-size:16px}
+.g{background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.gt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.g h4{margin:0;font-size:17px;line-height:1.3}
+.g ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.mny{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0 0;font-size:15px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.acts.l{justify-content:flex-start;margin-top:10px}
+.g.ask{box-shadow:inset 0 0 0 2px var(--gold)}
+.mybets{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px}.mybets>.hd{font-size:13px;color:var(--mut);font-weight:700}
+.card>.mybets{margin:0}
+.mb{padding:8px 0;border-top:1px solid var(--line)}.mb:first-of-type{border-top:0}
+.mbh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mbh b{font-size:16px}
+.mbs{font-size:15px;margin-top:2px}.mbs .up,.mbs .dn{font-weight:700}
+.pr{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--panel)}.pr.ask{box-shadow:inset 0 0 0 2px var(--gold)}
+.sv.ed{text-decoration:underline wavy var(--gold);text-underline-offset:4px}
+ul.log{list-style:none;margin:0;padding:0}ul.log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}ul.log li:last-child{border-bottom:0}
+.sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--rock);color:#fff;font-size:12px;font-weight:700;padding:0 6px;margin-left:4px;vertical-align:1px}
+
+.big{font-size:clamp(46px,9vw,76px)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .amt{font-size:26px}
+.tr .tb{display:flex;flex-direction:column;gap:6px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}a.btn.alt{color:var(--ink)}
+.bd summary{list-style:none;cursor:pointer}
+.bd summary::-webkit-details-marker{display:none}
+.bal{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;align-items:center;gap:10px;padding:8px 0;min-height:44px}
+.bar{position:relative;height:22px}
+.bar::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--line)}
+.bar i{position:absolute;top:3px;bottom:3px;border-radius:4px}
+.bar i.p{left:50%;background:var(--tq)}.bar i.n{right:50%;background:var(--rock)}
+.bal .amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bd ul{list-style:none;margin:0 0 10px;padding:8px 12px;background:var(--bg);border-radius:10px;font-size:14px}
+.bd li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+
+#modal{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.45);display:grid;place-items:end center}
+#modal[hidden]{display:none}
+.sheet{background:var(--bg);width:min(580px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px max(16px,4vw) 24px}
+@media(min-width:700px){#modal{place-items:center}.sheet{border-radius:18px}}
+.sheet h3{font-size:30px;margin-bottom:6px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+input,select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+label.ck{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+label.ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rock)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) 10em;gap:6px 10px;align-items:center}
+.mepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:30;max-width:90vw}
+#toast[hidden]{display:none}
+</style>
+<main id="view"><p class="sub">Loading…</p></main>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- Trip setup (edit here) ---------- */
+// [name, handicap index from GHIN, Dec 18 2026]; null = not found, enter in the app
+const ROSTER = [["Ross Trousdale",3.0],["Jon Zitur",4.2],["Ben Zitur",3.6],["Josh Wachter",5.8],["Jared Ackmann",10.9],["Jason Atkinson",12.8],["Brady Bruhn",9.0],["Mike Gschwind",3.2]];
+const PIN = "2027";                 // commissioner PIN (a guard against accidents, not real security)
+const SB = { url: "https://ctpykmtevgvnpeoaauer.supabase.co", key: "sb_publishable_ng425yppdDIqer4Q1wkriA_KgGAGeIy" };   // Supabase project URL + publishable key (meant to be public)
+const LIVE_HOSTS = ["trousdar.github.io"];   // the shared scorebook is used only from these addresses; anywhere else (like the claude.ai copy) is preview mode
+
+const C = {
+  sunridge:{name:"SunRidge Canyon",where:"Fountain Hills",q:"SunRidge Canyon Golf Club, Fountain Hills, AZ",def:"Gold",
+    par:[4,4,5,4,4,3,4,3,5,4,4,3,5,3,4,5,3,4],
+    hcp:[17,5,11,3,1,7,13,15,9,16,8,18,6,14,2,12,10,4],
+    tees:{Black:{r:72.2,s:138,y:[318,440,560,430,470,215,380,245,557,308,432,185,585,196,472,540,225,444]},
+          Gold:{r:70.0,s:132,y:[295,425,510,376,436,179,341,235,516,301,408,156,544,160,439,515,190,400]},
+          White:{r:67.7,s:124,y:[273,394,497,363,382,156,338,168,497,285,392,144,517,157,392,490,180,385]}}},
+  eagle:{name:"Eagle Mountain",where:"Fountain Hills",q:"Eagle Mountain Golf Club, Fountain Hills, AZ",def:"Green",
+    par:[5,4,3,5,3,4,4,3,4,5,4,5,3,4,3,4,4,4],
+    hcp:[11,3,9,13,15,7,1,17,5,12,4,14,10,6,18,2,8,16],
+    tees:{Gold:{r:71.4,s:134,y:[568,433,210,554,183,384,443,193,456,535,461,510,185,384,129,407,345,420]},
+          Green:{r:69.1,s:127,y:[558,376,196,542,136,364,405,157,445,510,435,489,155,353,110,330,306,402]},
+          White:{r:67.0,s:120,y:[515,366,174,530,125,325,394,142,419,483,413,462,139,328,100,310,289,386]}}},
+  cholla:{name:"We-Ko-Pa Cholla",where:"Fort McDowell",q:"We-Ko-Pa Golf Club, Fort McDowell, AZ",def:"Purple",
+    par:[4,5,3,4,3,4,4,5,4,5,3,4,4,3,4,4,5,4],
+    hcp:[13,3,17,9,15,7,11,1,5,4,16,10,12,18,14,6,2,8],
+    tees:{Cholla:{r:73.4,s:138,y:[351,588,178,469,207,436,350,605,459,566,220,390,420,177,327,472,578,432]},
+          Purple:{r:70.7,s:133,y:[332,574,164,419,190,371,323,587,429,538,208,361,395,159,299,433,551,407]},
+          Composite:{r:69.4,s:126,y:[332,574,150,389,155,371,323,558,384,538,187,361,347,159,299,374,528,407]},
+          White:{r:67.5,s:119,y:[312,530,150,389,155,322,265,558,384,471,187,334,347,151,272,374,528,385]}}},
+  grass:{name:"Grass Clippings",where:"Tempe",q:"Grass Clippings Rolling Hills, Tempe, AZ",def:"Night",night:true,
+    par:Array(18).fill(3),
+    hcp:[6,10,2,14,16,12,4,18,8,5,3,9,17,11,7,15,13,1],
+    tees:{Night:{r:52.2,s:75,y:null}}},
+  firerock:{name:"FireRock",where:"Fountain Hills",q:"FireRock Country Club, Fountain Hills, AZ",def:"Blue",
+    par:[5,3,4,4,5,3,4,4,4,4,5,3,4,4,4,4,3,5],
+    hcp:[8,16,4,2,12,18,14,6,10,5,11,13,3,15,1,9,17,7],
+    tees:{Black:{r:73.0,s:138,y:[525,188,413,402,513,146,407,415,394,448,550,191,470,337,483,388,175,560]},
+          Blue:{r:70.9,s:131,y:[489,176,399,384,495,137,385,393,360,410,520,178,440,307,437,370,164,525]},
+          White:{r:68.8,s:126,y:[459,154,368,369,471,127,363,374,335,361,491,161,407,298,419,352,152,502]}}}
+};
+// Past winners of The Peak, newest first. Add a line after each trip: { year: 2027, where: "Fountain Hills, AZ", who: ["Name"], note: "−7 net" }
+const HISTORY = [];
+const DAYS = [
+  {name:"Friday",short:"Fri",date:"January 8",tag:"36 holes"},
+  {name:"Saturday",short:"Sat",date:"January 9",tag:"36 holes · night golf"},
+  {name:"Sunday",short:"Sun",date:"January 10",tag:"18 holes"}
+];
+const ROUNDS = [
+  {id:"r1",n:1,day:0,c:"sunridge",times:["7:44 AM","8:03 AM"],start:"2027-01-08T07:44:00-07:00",fee:180.18},
+  {id:"r2",n:2,day:0,c:"eagle",times:["2:00 PM","2:10 PM"],start:"2027-01-08T14:00:00-07:00",fee:193,approx:true},
+  {id:"r3",n:3,day:1,c:"cholla",times:["9:40 AM","9:50 AM"],start:"2027-01-09T09:40:00-07:00",fee:358.61},
+  {id:"r4",n:4,day:1,c:"grass",times:["5:40 PM","5:50 PM"],start:"2027-01-09T17:40:00-07:00",fee:121,note:"Night golf under the lights, par-3 layout"},
+  {id:"r5",n:5,day:2,c:"firerock",times:["12:51 PM","1:00 PM","1:09 PM"],start:"2027-01-10T12:51:00-07:00",fee:200,span:"12:51–1:09 PM",note:"3 tee times"}
+];
+
+const view = document.getElementById("view"), nav = document.querySelector("nav");
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const r2 = n => Math.round(n * 100) / 100;
+const money = n => { const a = r2(Math.abs(n)); if (a < 0.005) return "$0"; return (n < 0 ? "−" : "+") + "$" + (a % 1 ? a.toFixed(2) : a); };
+const dollars = n => "$" + (r2(n) % 1 ? r2(n).toFixed(2) : r2(n));
+const fp = v => v === 0 ? "E" : v > 0 ? "+" + v : "−" + (-v);
+const fh = p => p < 0 ? "+" + (-p) : String(p);
+const cls = (v, par) => { if (v == null) return ""; const d = v - par; return d <= -2 ? "s-ea" : d === -1 ? "s-bi" : d === 1 ? "s-bo" : d >= 2 ? "s-db" : ""; };
+const R = id => ROUNDS.find(r => r.id === id) || ROUNDS[0];
+const grpLabel = (r, i) => r.times[i] && r.times[i] !== "TBD" ? r.times[i] : "Group " + (i + 1);
+const LS = "fh27-data-v1", LSUI = "fh27-ui-v1";
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const DEV = lsGet("fh27-dev") || (() => { const d = uid() + uid(); lsSet("fh27-dev", d); return d; })();   // which phone a sign-off came from
+const when = t => new Date(t).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+
+/* ---------- storage: local preview or shared Supabase ---------- */
+const Store = {
+  d: {}, mode: "local", backend: null, subs: new Set(), ok: true,
+  get(k) { return this.d[k]; },
+  list(p) { return Object.keys(this.d).filter(k => k.startsWith(p)).map(k => this.d[k]); },
+  async set(k, v) { const old = this.d[k]; this.d[k] = v; this.emit(); await this.backend.set(k, v, old); },
+  async del(k) { delete this.d[k]; this.emit(); await this.backend.del(k); },
+  emit() { this.subs.forEach(f => f()); }
+};
+const Local = {
+  async load() { try { return JSON.parse(lsGet(LS) || "{}"); } catch { return {}; } },
+  save() { lsSet(LS, JSON.stringify(Store.d)); },
+  async set() { this.save(); }, async del() { this.save(); }
+};
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+/* Shared Supabase store, built for bad signal on the course:
+   - every change goes into an outbox kept on the phone (fh27-outbox) and is retried until the database takes it;
+   - syncing never overwrites a change that's still in the outbox;
+   - scorecards merge hole by hole, so two phones editing different holes of one card both keep their scores;
+   - the last data this phone saw is cached (fh27-cache), so the app still opens with no signal. */
+const OB = "fh27-outbox", CACHE = "fh27-cache";
+const jget = k => { try { return JSON.parse(lsGet(k) || "null"); } catch { return null; } };
+const holeKey = k => k.startsWith("score:") && !k.startsWith("score:log:");
+const Supa = {
+  c: null, ob: jget(OB) || {}, busy: false, again: false, timer: 0, fails: 0, offline: false, wired: false,
+  async init() {
+    if (this.c) return;
+    if (!window.supabase) await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js");
+    this.c = window.supabase.createClient(SB.url, SB.key);
+    this.c.channel("trip_kv").on("postgres_changes", { event: "*", schema: "public", table: "trip_kv" }, p => {
+      const k = p.eventType === "DELETE" ? p.old?.k : p.new?.k; if (!k || this.ob[k]) return;   // our own unsaved change wins
+      if (p.eventType === "DELETE") delete Store.d[k]; else Store.d[k] = p.new.v;
+      Store.emit();
+    }).subscribe(st => { if (st === "SUBSCRIBED") setTimeout(() => this.refresh(), 1500); });
+  },
+  async pull() {
+    const { data, error } = await this.c.from("trip_kv").select("k,v"); if (error || !data) throw error || new Error("no data");
+    const m = {}; data.forEach(r => m[r.k] = r.v); lsSet(CACHE, JSON.stringify(m)); return m;
+  },
+  overlay(m) { for (const [k, e] of Object.entries(this.ob)) { if (e.del) delete m[k]; else m[k] = e.v; } return m; },
+  wire() {
+    if (this.wired) return; this.wired = true;
+    // phones drop live connections when asleep or out of signal: catch up on wake, when back online, and every 30 s
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { this.refresh(); this.flush(); } });
+    addEventListener("online", () => { this.refresh(); this.flush(); });
+    setInterval(() => { if (!document.hidden) this.refresh(); }, 30000);
+  },
+  async load() {
+    this.wire();
+    try { await this.init(); const m = this.overlay(await this.pull()); this.flush(); return m; }
+    catch (e) { const cache = jget(CACHE); if (!cache) throw e; this.offline = true; syncUi(); this.flush(); return this.overlay(cache); }
+  },
+  async refresh() {
+    try { await this.init(); } catch { return; }
+    let m; try { m = this.overlay(await this.pull()); } catch { return; }
+    if (this.offline) { this.offline = false; syncUi(); }
+    const canon = x => Array.isArray(x) ? x.map(canon) : x && typeof x === "object" ? Object.keys(x).sort().map(k => [k, canon(x[k])]) : x;
+    if (JSON.stringify(canon(m)) !== JSON.stringify(canon(Store.d))) { Store.d = m; Store.emit(); }
+  },
+  set(k, v, old) {
+    const e = this.ob[k], holes = new Set(e?.holes || []);
+    if (holeKey(k) && Array.isArray(v) && v.length === 18) v.forEach((x, i) => { if (!Array.isArray(old) ? x != null : old[i] !== x) holes.add(i); });
+    this.ob[k] = { v, n: (e?.n || 0) + 1, at: Date.now(), ...(holes.size ? { holes: [...holes] } : {}) };
+    this.save(); this.flush();
+  },
+  del(k) { this.ob[k] = { del: true, n: (this.ob[k]?.n || 0) + 1, at: Date.now() }; this.save(); this.flush(); },
+  save() { lsSet(OB, JSON.stringify(this.ob)); syncUi(); },
+  merge(k, server, e) {
+    if (e.holes) { const base = Array.isArray(server) && server.length === 18 ? server.slice() : Array(18).fill(null); e.holes.forEach(i => base[i] = e.v[i] ?? null); return base; }
+    if (k.startsWith("score:log:") && Array.isArray(server)) { const m = new Map(server.map(x => [x.sid, x])); e.v.forEach(x => m.set(x.sid, x)); return [...m.values()].sort((a, b) => a.at - b.at); }
+    return e.v;
+  },
+  async flush() {
+    if (this.busy) { this.again = true; return; }
+    if (!Object.keys(this.ob).length) return;
+    this.busy = true; let failed = false;
+    try {
+      await this.init();
+      for (const k of Object.keys(this.ob)) {
+        const e = this.ob[k]; let v = e.v, r;
+        if (e.del) r = await this.c.from("trip_kv").delete().eq("k", k);
+        else {
+          if (e.holes || k.startsWith("score:log:")) { const g = await this.c.from("trip_kv").select("v").eq("k", k).maybeSingle(); if (g.error) throw g.error; v = this.merge(k, g.data?.v, e); }
+          r = await this.c.from("trip_kv").upsert({ k, v, updated_at: new Date().toISOString() });
+        }
+        if (r.error) throw r.error;
+        if (this.ob[k] === e) {        // nothing newer typed meanwhile
+          delete this.ob[k];
+          if (!e.del && JSON.stringify(Store.d[k]) !== JSON.stringify(v)) { Store.d[k] = v; Store.emit(); }
+        }
+      }
+      if (this.fails) toast("Back in signal. Everything's saved.");
+      this.fails = 0;
+    } catch (x) {
+      failed = true; this.fails++;
+      clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), Math.min(30000, 2000 * 2 ** Math.min(this.fails, 4)));
+    } finally {
+      this.busy = false; this.save();
+      if (!failed && (this.again || Object.keys(this.ob).length)) { this.again = false; this.flush(); }
+    }
+  }
+};
+/* The banner tells people when changes are waiting for signal, so nobody worries a score got lost. */
+function syncUi() {
+  const b = $("sync"); if (!b) return;
+  const n = Object.keys(Supa.ob).length, show = Store.mode === "live" && (Supa.offline || (n && Supa.fails));
+  b.hidden = !show;
+  if (show) b.textContent = n ? `No signal. ${n} change${n > 1 ? "s are" : " is"} saved on this phone and will sync when you're back in range.` : "No signal. Showing what this phone last saw. Scores you enter are kept and sync when you're back in range.";
+}
+
+/* ---------- data access ---------- */
+const players = () => Store.list("player:").sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const P = id => Store.get("player:" + id);
+const nick = id => { const p = P(id); return p ? (p.nick || p.name.split(" ")[0]) : ""; };
+const games = () => Store.list("game:").sort((a, b) => a.at - b.at);
+const props = () => Store.list("prop:");
+const payments = () => Store.list("pay:");
+/* Side bets are games a player sets up with someone else. They're stored with the games (side: true)
+   and only count once every player in them has accepted. */
+const sideBets = () => games().filter(g => g.side);
+const inBet = g => [...new Set([...(g.a || []), ...(g.b || []), ...(g.players || []), ...(g.order || [])])];
+const waitingOn = g => g.side && !g.no ? inBet(g).filter(id => !g.ok?.[id]) : [];
+const live = g => !g.side || (!g.no && !waitingOn(g).length);
+const liveGames = () => games().filter(live);
+const holesIn = g => Math.max(0, ...inBet(g).map(id => sc(g.round, id).filter(v => v != null).length));
+const sc = (rid, pid) => { const a = Store.get(`score:${rid}:${pid}`); return Array.isArray(a) && a.length === 18 ? a : Array(18).fill(null); };
+function rset(rid) {
+  const r = R(rid), c = C[r.c], s = Store.get("round:" + rid) || {}, ids = players().map(p => p.id);
+  let groups = s.groups ? s.groups.map(g => g.filter(id => ids.includes(id))) : null;
+  if (!groups) { const k = r.times.length; groups = Array.from({ length: k }, () => []); ids.forEach((id, i) => groups[Math.floor(i * k / ids.length)].push(id)); }
+  ids.forEach(id => { if (!groups.some(g => g.includes(id))) groups[groups.length - 1].push(id); });
+  const tm = s.teams || {}, n = tm.n | 0;
+  const teams = { n, names: Array.from({ length: n }, (_, i) => (tm.names?.[i] || "").trim() || `Team ${i + 1}`), of: tm.of || {}, best: tm.best ?? 2, metric: tm.metric || "net" };
+  return { tee: c.tees[s.tee] ? s.tee : c.def, allow: s.allow ?? 100, locked: !!s.locked, groups, frozen: !!s.hcp, teams };
+}
+/* Teams are set per round (Round setup), so they can change every round. */
+const roundTeams = rid => { const T = rset(rid).teams; return T.names.map((name, i) => ({ i, name, ids: players().filter(p => T.of[p.id] === i).map(p => p.id) })); };
+const teamOf = (rid, pid) => { const T = rset(rid).teams, i = T.of[pid]; return i != null && i < T.n ? i : -1; };
+const fmtTeams = T => `${T.best ? "best " + T.best : "all scores"} ${T.metric === "stableford" ? "Stableford" : T.metric}`;
+const tag = (rid, pid) => { const i = teamOf(rid, pid); return i < 0 ? "" : `<span class="tt t${i}">${esc(rset(rid).teams.names[i])}</span>`; };
+function teamEval(rid, teams, best, metric) {
+  const c = C[R(rid).c], hi = metric === "stableford", net = metric !== "gross";
+  const rows = teams.filter(t => t.ids.length).map(t => {
+    const k = best > 0 ? Math.min(best, t.ids.length) : t.ids.length; let tot = 0, par = 0, thru = 0;
+    for (let h = 0; h < 18; h++) {
+      const v = t.ids.map(id => { const x = sc(rid, id)[h]; if (x == null) return null; const n = net ? x - strokes(ph(rid, id), c.hcp[h]) : x; return hi ? Math.max(0, 2 - (n - c.par[h])) : n; });
+      if (v.some(x => x == null)) continue;
+      v.sort((a, b) => hi ? b - a : a - b); tot += sum(v.slice(0, k)); par += c.par[h] * k; thru++;
+    }
+    return { ...t, k, tot, par, thru, key: hi ? -tot : tot - par };
+  }).sort((a, b) => a.key - b.key);
+  return { rows, hi, done: rows.length > 1 && rows.every(r => r.thru === 18) };
+}
+const teamScore = (x, r) => x.hi ? `${r.tot} pts` : fp(r.tot - r.par);
+/* A round is final once everyone in it has all 18 scores, or the commissioner locks it.
+   Its playing handicaps are saved then, so later index changes only touch current and future rounds. */
+function ph(rid, pid) { const fz = Store.get("round:" + rid)?.hcp; return fz && fz[pid] != null ? fz[pid] : livePh(rid, pid); }
+const roundDone = rid => { const ids = rset(rid).groups.flat(); return ids.length > 0 && ids.every(id => sc(rid, id).every(v => v != null)); };
+function freeze(rid, force) {
+  const s = Store.get("round:" + rid) || {}; if (s.hcp && !force) return;
+  const hcp = {}; players().forEach(p => hcp[p.id] = livePh(rid, p.id));
+  Store.set("round:" + rid, { ...s, hcp, frozenAt: Date.now() });
+}
+const freezeIfDone = rid => { if (!Store.get("round:" + rid)?.hcp && roundDone(rid)) freeze(rid); };
+function livePh(rid, pid) {
+  const p = P(pid), r = R(rid), c = C[r.c], s = rset(rid), t = c.tees[s.tee];
+  if (!p) return 0;
+  const adj = Number(p.adj) || 0;
+  if (p.index == null || p.index === "") return adj;
+  return Math.round((Number(p.index) * t.s / 113 + (t.r - sum(c.par))) * s.allow / 100) + adj;
+}
+function strokes(h, rank) {
+  if (h >= 0) return Math.floor(h / 18) + (rank <= h % 18 ? 1 : 0);
+  const g = -h; return -(Math.floor(g / 18) + (rank > 18 - (g % 18) ? 1 : 0));
+}
+function stat(rid, pid) {
+  const c = C[R(rid).c], a = sc(rid, pid), p = ph(rid, pid); let thru = 0, g = 0, n = 0, par = 0;
+  a.forEach((v, i) => { if (v != null) { thru++; g += v; par += c.par[i]; n += v - strokes(p, c.hcp[i]); } });
+  return { thru, g, n, gtp: g - par, ntp: n - par };
+}
+
+/* ---------- games ---------- */
+function pay(m, win, lose, val) {
+  if (!val || !win.length || !lose.length) return;
+  lose.forEach(id => m[id] = (m[id] || 0) - val);
+  const each = val * lose.length / win.length; win.forEach(id => m[id] = (m[id] || 0) + each);
+}
+const sideName = ids => ids.map(nick).join(" & ");
+function gameName(g) {
+  const net = g.net === false ? "gross" : "net";
+  if (g.type === "skins") return `Skins · $${g.buy} buy-in · ${net}${g.carry ? " · carryovers" : ""}`;
+  if (g.type === "nassau") return !g.vf && !g.vb ? `Match play · $${g.vt} · ${net}` : `Nassau $${g.vf}-$${g.vb}-$${g.vt} · ${net}${g.press ? " · auto-press" : ""}`;
+  if (g.type === "pot") return `${g.score === "gross" ? "Low gross" : g.score === "stableford" ? "Stableford" : g.score === "quota" ? "Quota" : "Low net"} pot · $${g.buy} buy-in · ${g.pay.length === 1 ? "winner takes all" : g.pay.join("/") + " split"}`;
+  if (g.type === "team") return g.useRound ? `Team game · ${fmtTeams(rset(g.round).teams)} · $${g.val} a man` : `Team best ${g.best} · $${g.val} a man · ${net}`;
+  if (g.type === "wolf") return `Wolf · $${g.val} a point · ${net}`;
+  if (g.type === "vegas") return `Vegas · $${g.val} a point${g.flip ? " · birdies flip" : ""} · ${net}`;
+  if (g.type === "sixes") return `Sixes · $${g.val} a match · ${net}`;
+  if (g.type === "nines") return `Nines · $${g.val} a point · ${net}`;
+  if (g.type === "rabbit") return `Rabbit · $${g.val} on 9 and 18 · ${net}`;
+  if (g.type === "bbb") return `Bingo Bango Bongo · $${g.val} a point`;
+  if (g.type === "snake") return `Snake · $${g.val}`;
+  if (g.type === "junk") return `Junk · $${g.val} a dot`;
+  return "Game";
+}
+const gkey = g => g.type === "nassau" && !g.vf && !g.vb ? "match" : g.type === "pot" ? (g.score === "stableford" ? "stableford" : g.score === "quota" ? "quota" : "pot") : g.type;
+const gameWho = g => g.order ? "Tee order: " + g.order.map(nick).join(", ") : g.players ? g.players.map(nick).join(", ") : g.useRound ? (roundTeams(g.round).map(t => `${t.name} (${t.ids.map(nick).join(", ") || "no one yet"})`).join(" vs ") || "Teams not set") : `${sideName(g.a)} vs ${sideName(g.b)}`;
+function skins(g) {
+  const c = C[R(g.round).c], ids = g.players, phs = {}; ids.forEach(id => phs[id] = g.net === false ? 0 : ph(g.round, id));
+  const won = {}, holes = {}; let carry = 0, thru = 0;
+  for (let h = 0; h < 18; h++) {
+    const v = ids.map(id => { const x = sc(g.round, id)[h]; return x == null ? null : x - strokes(phs[id], c.hcp[h]); });
+    if (v.some(x => x == null)) break;
+    thru = h + 1; const min = Math.min(...v), w = ids.filter((id, i) => v[i] === min);
+    if (w.length === 1) { won[w[0]] = (won[w[0]] || 0) + 1 + carry; (holes[w[0]] = holes[w[0]] || []).push(h + 1); carry = 0; }
+    else if (g.carry) carry++;
+  }
+  const total = sum(Object.values(won)), pot = g.buy * ids.length, done = thru === 18, proj = {};
+  ids.forEach(id => proj[id] = total ? (won[id] || 0) * pot / total - g.buy : 0);
+  const lines = Object.keys(won).sort((a, b) => won[b] - won[a]).map(id => `${nick(id)}: ${won[id]} skin${won[id] > 1 ? "s" : ""} (hole${holes[id].length > 1 ? "s" : ""} ${holes[id].join(", ")})`);
+  if (total) lines.push(`Each skin is worth ${dollars(pot / total)} so far`);
+  if (carry) lines.push(done ? `Last ${carry} skin${carry > 1 ? "s" : ""} tied with no winner` : `${carry} skin${carry > 1 ? "s" : ""} carrying over`);
+  return { done, status: done ? "Final" : thru ? `Thru ${thru}` : "Not started", lines, proj, money: done ? proj : {} };
+}
+function seg(res, from, to, press, man = []) {
+  // man: start holes of accepted manual presses in this segment
+  const bets = [{ start: from, diff: 0, sp: false }, ...man.filter(x => x > from && x <= to).sort((a, b) => a - b).map(x => ({ start: x, diff: 0, sp: false, man: true }))]; let last = from - 1;
+  for (let h = from; h <= to; h++) {
+    if (res[h] == null) break; last = h;
+    for (const b of bets) if (h >= b.start) b.diff += res[h];
+    if (press) for (const b of bets.slice()) if (!b.sp && Math.abs(b.diff) >= 2 && h < to) { b.sp = true; bets.push({ start: h + 1, diff: 0, sp: false }); }
+  }
+  return { bets, done: last === to, last };
+}
+/* Manual presses live on the game as g.presses: [{ id, seg: "f"|"b"|"t", from: start hole index, by, at, ok: { pid: { at, dev } }, no?, late? }].
+   One counts once everyone in the bet has accepted it. */
+const SEGS = [["f", "Front", 0, 8], ["b", "Back", 9, 17], ["t", "Overall", 0, 17]];
+const SEGNM = { f: "front 9", b: "back 9", t: "overall" };
+const segVal = (g, k) => k === "f" ? g.vf : k === "b" ? g.vb : g.vt;
+const pressOn = (g, p) => !p.no && inBet(g).every(id => p.ok?.[id]);
+const pendPress = g => (g.presses || []).filter(p => !p.no && !pressOn(g, p));
+function nassau(g) {
+  const c = C[R(g.round).c], all = [...g.a, ...g.b], phs = {};
+  all.forEach(id => phs[id] = g.net === false ? 0 : ph(g.round, id));
+  const low = Math.min(...Object.values(phs));
+  const side = (ids, h) => { let best = null; for (const id of ids) { const v = sc(g.round, id)[h]; if (v == null) return null; const n = v - strokes(phs[id] - low, c.hcp[h]); best = best == null ? n : Math.min(best, n); } return best; };
+  const res = [...Array(18)].map((_, h) => { const a = side(g.a, h), b = side(g.b, h); return a == null || b == null ? null : a < b ? 1 : a > b ? -1 : 0; });
+  const A = sideName(g.a), B = sideName(g.b), st = d => d === 0 ? "all square" : `${d > 0 ? A : B} ${Math.abs(d)} up`;
+  const money = {}, proj = {}, lines = [], segs = []; let all3 = true, any = false;
+  for (const [k, nm, from, to] of SEGS) {
+    const val = segVal(g, k); if (!val) continue;
+    const man = (g.presses || []).filter(p => p.seg === k && pressOn(g, p)).map(p => p.from);
+    const s = seg(res, from, to, k !== "t" && g.press, man); if (!s.done) all3 = false; if (s.last >= from) any = true;
+    const prog = s.done ? "final" : s.last < from ? "not started" : `thru ${s.last + 1}`, extra = s.bets.slice(1).sort((a, b) => a.start - b.start);
+    segs.push({ k, nm, from, to, val, s });
+    lines.push(`${nm}: ${st(s.bets[0].diff)}${extra.length ? " · presses: " + extra.map(b => `from ${b.start + 1}, ${b.start > s.last ? "not started" : st(b.diff)}`).join("; ") : ""} (${prog})`);
+    for (const b of s.bets) if (b.diff) { const w = b.diff > 0 ? g.a : g.b, l = b.diff > 0 ? g.b : g.a; pay(proj, w, l, val); if (s.done) pay(money, w, l, val); }
+  }
+  all.forEach(id => { proj[id] = proj[id] || 0; });
+  return { done: all3, status: all3 ? "Final" : any ? "In progress" : "Not started", lines, proj, money, segs };
+}
+function places(rows, key, pays, pot, buy) {
+  const m = {}; rows.forEach(r => m[r.id] = -buy);
+  for (let i = 0; i < rows.length;) {
+    let j = i; while (j < rows.length && key(rows[j]) === key(rows[i])) j++;
+    const share = sum(pays.slice(i, j)) / (j - i);
+    for (let k = i; k < j; k++) m[rows[k].id] += pot * share / 100;
+    i = j;
+  }
+  return m;
+}
+function pot(g) {
+  const c = C[R(g.round).c], qu = g.score === "quota", hi = g.score === "stableford" || qu;
+  const qpts = d => d <= -2 ? 8 : d === -1 ? 4 : d === 0 ? 2 : d === 1 ? 1 : 0;
+  const rows = g.players.map(id => {
+    const a = sc(g.round, id), p = g.score === "gross" || qu ? 0 : ph(g.round, id); let tot = 0, thru = 0, par = 0;
+    a.forEach((v, h) => { if (v == null) return; thru++; par += c.par[h]; const n = v - strokes(p, c.hcp[h]); tot += qu ? qpts(v - c.par[h]) : hi ? Math.max(0, 2 - (n - c.par[h])) : n; });
+    return { id, tot, thru, par, q: qu ? 36 - ph(g.round, id) : 0 };
+  });
+  const key = x => qu ? -(x.tot - x.q) : hi ? -x.tot : x.tot - x.par;
+  rows.sort((x, y) => key(x) - key(y) || y.thru - x.thru);
+  const done = rows.every(x => x.thru === 18), any = rows.some(x => x.thru);
+  const proj = places(rows, key, g.pay, g.buy * rows.length, g.buy);
+  const lines = any ? rows.filter(x => x.thru).map((x, i) => `${i + 1}. ${nick(x.id)}: ${qu ? `${x.tot} pts vs quota ${x.q} (${fp(x.tot - x.q)})` : hi ? x.tot + " pts" : fp(x.tot - x.par) + (done ? ` (${x.tot})` : "")}${x.thru < 18 ? ` thru ${x.thru}` : ""}`) : [];
+  return { done, status: done ? "Final" : any ? "In progress" : "Not started", lines, proj, money: done ? proj : {} };
+}
+function team(g) {
+  let ts, best, metric;
+  if (g.useRound) { const T = rset(g.round).teams; ts = roundTeams(g.round); best = T.best; metric = T.metric; }
+  else { ts = [{ name: sideName(g.a), ids: g.a }, { name: sideName(g.b), ids: g.b }]; best = g.best || 2; metric = g.net === false ? "gross" : "net"; }
+  const x = teamEval(g.round, ts, best, metric);
+  if (x.rows.length < 2) return { done: false, status: "Teams not set", lines: ["Set this round's teams in Round setup"], proj: {}, money: {} };
+  const any = x.rows.some(r => r.thru), top = x.rows.filter(r => r.key === x.rows[0].key);
+  const win = top.flatMap(r => r.ids), lose = x.rows.filter(r => r.key !== x.rows[0].key).flatMap(r => r.ids), proj = {};
+  x.rows.forEach(r => r.ids.forEach(id => proj[id] = 0));
+  if (any && lose.length) pay(proj, win, lose, g.val);
+  const lines = any ? x.rows.map(r => `${r.name}: ${teamScore(x, r)}${r.thru < 18 ? ` thru ${r.thru}` : ""}`) : [];
+  return { done: x.done, status: x.done ? (lose.length ? "Final" : "Final · push") : any ? "In progress" : "Not started", lines, proj, money: x.done ? proj : {} };
+}
+/* ---- more games ---- */
+const JUNK = [["gr", "Greenie"], ["sa", "Sandy"], ["ch", "Chip-in"], ["po", "Poley"], ["ba", "Barkie"]];
+const xget = k => Store.get("score:x:" + k);   // per-hole picks for games that need them (kept under score: so the database accepts them)
+const x18 = a => Array.from({ length: 18 }, (_, i) => a?.[i] ?? null);
+const bad = msg => ({ done: false, status: "Check setup", lines: [msg], proj: {}, money: {} });
+const st18 = t => t === 18 ? "Final" : t ? `Thru ${t}` : "Not started";
+const fpt = v => String(Math.round(v * 10) / 10);
+function netFn(g, ids, off) {
+  const c = C[R(g.round).c], p0 = {}; ids.forEach(id => p0[id] = g.net === false ? 0 : ph(g.round, id));
+  const low = off ? Math.min(...ids.map(id => p0[id])) : 0;
+  return (id, h) => { const v = sc(g.round, id)[h]; return v == null ? null : v - strokes(p0[id] - low, c.hcp[h]); };
+}
+const thruAll = (g, ids) => { let n = 0; while (n < 18 && ids.every(id => sc(g.round, id)[n] != null)) n++; return n; };
+const pairwise = (pts, val) => { const ids = Object.keys(pts), T = sum(ids.map(i => pts[i])), m = {}; ids.forEach(i => m[i] = (ids.length * pts[i] - T) * val); return m; };
+const ptsLines = pts => Object.keys(pts).sort((a, b) => pts[b] - pts[a]).map(i => `${nick(i)}: ${fpt(pts[i])} pts`);
+function nines(g) {
+  const ids = g.players, P = ids.length === 3 ? [5, 3, 1] : ids.length === 4 ? [5, 3, 1, 0] : null; if (!P) return bad("Nines needs 3 or 4 players");
+  const n = netFn(g, ids, true), pts = Object.fromEntries(ids.map(i => [i, 0])); let thru = 0;
+  for (let h = 0; h < 18; h++) {
+    const v = ids.map(i => [i, n(i, h)]); if (v.some(x => x[1] == null)) break; thru++;
+    v.sort((a, b) => a[1] - b[1]);
+    for (let i = 0; i < v.length;) { let j = i; while (j < v.length && v[j][1] === v[i][1]) j++; const share = sum(P.slice(i, j)) / (j - i); for (let k = i; k < j; k++) pts[v[k][0]] += share; i = j; }
+  }
+  const proj = pairwise(pts, g.val), done = thru === 18;
+  return { done, status: st18(thru), lines: thru ? ptsLines(pts) : [], proj, money: done ? proj : {} };
+}
+function rabbit(g) {
+  const ids = g.players, n = netFn(g, ids, false), money = {}, proj = {}, lines = []; ids.forEach(i => { money[i] = 0; proj[i] = 0; });
+  let holder = null, thru = 0;
+  const payTo = (who, m) => ids.forEach(i => { if (i !== who) { m[i] -= g.val; m[who] += g.val; } });
+  for (let h = 0; h < 18; h++) {
+    const v = ids.map(i => n(i, h)); if (v.some(x => x == null)) break; thru++;
+    const min = Math.min(...v), w = ids.filter((id, i) => v[i] === min);
+    if (w.length === 1) holder = holder == null ? w[0] : holder === w[0] ? holder : null;
+    if (h === 8 || h === 17) { const nm = h === 8 ? "Front" : "Back"; if (holder) { payTo(holder, money); payTo(holder, proj); lines.push(`${nm}: ${nick(holder)} held the rabbit`); } else lines.push(`${nm}: the rabbit got away`); holder = null; }
+  }
+  if (thru < 18 && thru && holder) { payTo(holder, proj); lines.push(`${nick(holder)} has the rabbit right now`); }
+  else if (thru < 18 && thru && thru !== 9) lines.push("The rabbit is loose");
+  return { done: thru === 18, status: st18(thru), lines, proj, money };
+}
+function snake(g) {
+  const ids = g.players, arr = x18(xget(g.id)), thru = thruAll(g, ids); let holder = null, k = 0;
+  arr.forEach(x => { if (x && ids.includes(x)) { holder = x; k++; } });
+  const proj = {}; ids.forEach(i => proj[i] = 0);
+  if (holder) ids.forEach(i => { if (i !== holder) { proj[i] += g.val; proj[holder] -= g.val; } });
+  return { done: thru === 18, status: st18(thru), lines: [holder ? `${nick(holder)} has the snake (${k} three-putt${k > 1 ? "s" : ""} logged)` : "No three-putts logged yet"], proj, money: thru === 18 ? proj : {} };
+}
+function bbb(g) {
+  const ids = g.players, pts = Object.fromEntries(ids.map(i => [i, 0])), thru = thruAll(g, ids);
+  x18(xget(g.id)).forEach(x => { if (x) ["bi", "ba", "bo"].forEach(k => { if (x[k] && pts[x[k]] != null) pts[x[k]]++; }); });
+  const proj = pairwise(pts, g.val);
+  return { done: thru === 18, status: st18(thru), lines: sum(Object.values(pts)) ? ptsLines(pts) : ["No points logged yet"], proj, money: thru === 18 ? proj : {} };
+}
+function junk(g) {
+  const c = C[R(g.round).c], ids = g.players, d = {}, thru = thruAll(g, ids), kinds = g.kinds || JUNK.map(x => x[0]);
+  ids.forEach(i => { const a = x18(xget(g.id + ":" + i)), s = sc(g.round, i); let k = 0;
+    for (let h = 0; h < 18; h++) { k += (a[h] || []).filter(j => kinds.includes(j)).length; if (g.birdies !== false && s[h] != null && s[h] < c.par[h]) k += c.par[h] - s[h] >= 2 ? 2 : 1; }
+    d[i] = k; });
+  const proj = pairwise(d, g.val);
+  return { done: thru === 18, status: st18(thru), lines: sum(Object.values(d)) ? Object.keys(d).sort((a, b) => d[b] - d[a]).map(i => `${nick(i)}: ${d[i]} dot${d[i] === 1 ? "" : "s"}`) : ["No dots yet"], proj, money: thru === 18 ? proj : {} };
+}
+function vegas(g) {
+  if (g.a.length !== 2 || g.b.length !== 2) return bad("Vegas needs two 2-man sides");
+  const c = C[R(g.round).c], n = netFn(g, [...g.a, ...g.b], true); let pa = 0, thru = 0;
+  const num = (x, y, flip) => { const lo = Math.min(x, y), hi = Math.max(x, y); return flip || hi >= 10 ? hi * 10 + lo : lo * 10 + hi; };
+  for (let h = 0; h < 18; h++) {
+    const va = g.a.map(i => n(i, h)), vb = g.b.map(i => n(i, h)); if ([...va, ...vb].some(x => x == null)) break; thru++;
+    const bA = Math.min(...va) < c.par[h], bB = Math.min(...vb) < c.par[h];
+    pa += num(vb[0], vb[1], g.flip && bA && !bB) - num(va[0], va[1], g.flip && bB && !bA);
+  }
+  const proj = {}; g.a.forEach(i => proj[i] = pa * g.val); g.b.forEach(i => proj[i] = -pa * g.val);
+  return { done: thru === 18, status: st18(thru), lines: thru ? [pa === 0 ? "Dead even" : `${sideName(pa > 0 ? g.a : g.b)} up ${Math.abs(pa)} points`] : [], proj, money: thru === 18 ? proj : {} };
+}
+function sixes(g) {
+  const o = g.order; if (!o || o.length !== 4) return bad("Sixes needs 4 players in tee order");
+  const n = netFn(g, o, true), money = {}, proj = {}, lines = []; o.forEach(i => { money[i] = 0; proj[i] = 0; });
+  let thru = 0, all = true;
+  [[[o[0], o[1]], [o[2], o[3]]], [[o[0], o[2]], [o[1], o[3]]], [[o[0], o[3]], [o[1], o[2]]]].forEach(([A, B], k) => {
+    let d = 0, last = k * 6 - 1;
+    for (let h = k * 6; h < k * 6 + 6; h++) { const a = A.map(i => n(i, h)), b = B.map(i => n(i, h)); if ([...a, ...b].some(x => x == null)) break; last = h; const ma = Math.min(...a), mb = Math.min(...b); d += ma < mb ? 1 : ma > mb ? -1 : 0; }
+    const fin = last === k * 6 + 5; if (!fin) all = false; thru = Math.max(thru, last + 1);
+    lines.push(`Holes ${k * 6 + 1}–${k * 6 + 6}: ${sideName(A)} vs ${sideName(B)} · ${last < k * 6 ? "not started" : (d === 0 ? "all square" : `${sideName(d > 0 ? A : B)} ${Math.abs(d)} up`) + (fin ? " (final)" : ` thru ${last + 1}`)}`);
+    if (d) { const w = d > 0 ? A : B, l = d > 0 ? B : A; pay(proj, w, l, g.val); if (fin) pay(money, w, l, g.val); }
+  });
+  return { done: all, status: all ? "Final" : thru ? `Thru ${thru}` : "Not started", lines, proj, money };
+}
+function wolf(g) {
+  const o = g.order; if (!o || o.length !== 4) return bad("Wolf needs 4 players in tee order");
+  const n = netFn(g, o, true), picks = x18(xget(g.id)), pts = Object.fromEntries(o.map(i => [i, 0])), miss = []; let thru = 0;
+  for (let h = 0; h < 18; h++) {
+    const v = Object.fromEntries(o.map(i => [i, n(i, h)])); if (o.some(i => v[i] == null)) break; thru++;
+    const W = o[h % 4], p = picks[h];
+    if (!p || !p.m) { miss.push(h + 1); continue; }
+    if (p.m === "p" && o.includes(p.p) && p.p !== W) {
+      const A = [W, p.p], B = o.filter(i => !A.includes(i)), a = Math.min(...A.map(i => v[i])), b = Math.min(...B.map(i => v[i]));
+      if (a !== b) { (a < b ? A : B).forEach(i => pts[i] += 1); (a < b ? B : A).forEach(i => pts[i] -= 1); }
+    } else if (p.m === "lone" || p.m === "blind") {
+      const k = p.m === "blind" ? 3 : 2, others = o.filter(i => i !== W), b = Math.min(...others.map(i => v[i]));
+      if (v[W] !== b) { const sgn = v[W] < b ? 1 : -1; pts[W] += sgn * k * 3; others.forEach(i => pts[i] -= sgn * k); }
+    }
+  }
+  const proj = Object.fromEntries(o.map(i => [i, pts[i] * g.val])), lines = thru ? o.slice().sort((a, b) => pts[b] - pts[a]).map(i => `${nick(i)}: ${pts[i] > 0 ? "+" : pts[i] < 0 ? "−" : ""}${Math.abs(pts[i])} pts`) : [];
+  if (miss.length) lines.push(`No Wolf pick on hole${miss.length > 1 ? "s" : ""} ${miss.join(", ")} (those holes don't count)`);
+  return { done: thru === 18, status: st18(thru), lines, proj, money: thru === 18 ? proj : {} };
+}
+function evalGame(g) {
+  try { return ({ skins, nassau, pot, team, nines, rabbit, snake, bbb, junk, vegas, sixes, wolf })[g.type](g); }
+  catch (e) { return { done: false, status: "Error", lines: ["Couldn't score this game"], proj: {}, money: {} }; }
+}
+function propMoney(p) {
+  const m = {}; if (p.status !== "a" && p.status !== "b") return m;
+  const aw = p.status === "a"; pay(m, aw ? p.a : p.b, aw ? p.b : p.a, aw ? p.sb : p.sa); return m;
+}
+function cents(m) {
+  const e = Object.entries(m).map(([id, a]) => [id, Math.round(a * 100)]); if (!e.length) return {};
+  const off = e.reduce((s, x) => s + x[1], 0); if (off) { e.sort((a, b) => b[1] - a[1]); e[off > 0 ? 0 : e.length - 1][1] -= off; }
+  return Object.fromEntries(e.map(([id, c]) => [id, c / 100]));
+}
+/* Settle up runs in two phases, each netted on its own:
+   1 = team payouts (every game the commissioner sets up), 2 = individual bets (side bets and props).
+   Payments carry the phase they settle; older ones without it count toward phase 1. */
+const PHASES = { 1: "Team payouts", 2: "Individual bets" };
+const phaseOf = g => g.side ? 2 : 1;
+function ledger(ph) {
+  const L = {}; players().forEach(p => L[p.id] = { total: 0, won: 0, items: [] });
+  const want = x => !ph || x === ph;
+  const add = (id, amt, label, w, x) => { amt = r2(amt); if (!L[id] || Math.abs(amt) < 0.005) return; L[id].total = r2(L[id].total + amt); if (w) L[id].won = r2(L[id].won + amt); L[id].items.push({ label, amt, ph: x }); };
+  liveGames().forEach(g => { const x = phaseOf(g); if (!want(x)) return; const e = evalGame(g); for (const [id, a] of Object.entries(cents(e.money))) add(id, a, `R${R(g.round).n} ${gameName(g).split(" · ")[0]}${g.side ? " (side bet)" : ""}`, true, x); });
+  if (want(2)) props().forEach(p => { for (const [id, a] of Object.entries(propMoney(p))) add(id, a, `Prop: ${p.text}`, true, 2); });
+  payments().forEach(x => { const q = x.phase || 1; if (!want(q)) return; add(x.from, x.amt, `Paid ${nick(x.to)}`, false, q); add(x.to, -x.amt, `Got paid by ${nick(x.from)}`, false, q); });
+  return L;
+}
+function transfers(L) {
+  const cr = [], db = [];
+  for (const [id, v] of Object.entries(L)) { const t = r2(v.total); if (t > 0.004) cr.push({ id, v: t }); else if (t < -0.004) db.push({ id, v: -t }); }
+  cr.sort((a, b) => b.v - a.v); db.sort((a, b) => b.v - a.v);
+  const out = []; let i = 0, j = 0;
+  while (i < db.length && j < cr.length) {
+    const x = Math.min(db[i].v, cr[j].v); out.push({ from: db[i].id, to: cr[j].id, amt: r2(x) });
+    db[i].v -= x; cr[j].v -= x; if (db[i].v < 0.005) i++; if (cr[j].v < 0.005) j++;
+  }
+  return out;
+}
+
+/* ---------- UI state ---------- */
+const TABS = ["schedule", "scores", "board", "bets", "settle", "roster", "champs"];
+const ui = Object.assign({ tab: "schedule", rid: "", gi: 0, mode: "hole", hole: 0, brid: "", me: "" }, (() => { try { return JSON.parse(lsGet(LSUI) || "{}"); } catch { return {}; } })());
+const commish = () => lsGet("fh27-commish") === "1";
+const saveUi = () => lsSet(LSUI, JSON.stringify(ui));
+function curRound() { const now = Date.now(); const r = ROUNDS.find(r => Date.parse(r.start) + 5 * 36e5 > now); return (r || ROUNDS[ROUNDS.length - 1]).id; }
+function nextUp() {
+  const now = Date.now();
+  for (const r of ROUNDS) {
+    const t = Date.parse(r.start), c = C[r.c];
+    if (now < t) { const d = Math.ceil((t - now) / 864e5); return d > 1 ? `${d} days until ${c.name}, ${DAYS[r.day].short} ${r.times[0]}` : `Next up: ${c.name}, ${DAYS[r.day].short} ${r.times[0]}`; }
+    if (now < t + 5 * 36e5) return `On the course: ${c.name}`;
+  }
+  return "That's a wrap. Time to settle up.";
+}
+function firstOpen(rid, ids) { for (let h = 0; h < 18; h++) if (ids.some(id => sc(rid, id)[h] == null)) return h; return 17; }
+function viewIds(r, s) { if (ui.gi < 0) return s.groups.flat(); if (ui.gi >= s.groups.length) ui.gi = 0; return s.groups[ui.gi] || []; }
+
+/* ---------- views ---------- */
+function viewSchedule() {
+  const fees = ROUNDS.filter(r => r.fee).reduce((a, r) => a + r.fee, 0);
+  let h = `<div class="h"><div><h2>Schedule</h2><div class="sub">Five rounds in three days. All times are Arizona time.</div></div></div>`;
+  DAYS.forEach((d, i) => {
+    h += `<section class="day"><div class="dayh"><h3>${d.name}, ${d.date}</h3><span class="pill">${d.tag}</span></div>`;
+    ROUNDS.filter(r => r.day === i).forEach(r => {
+      const c = C[r.c], s = rset(r.id), gs = games().filter(g => g.round === r.id && !g.side), sb = liveGames().filter(g => g.side && g.round === r.id).length;
+      const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.q);
+      h += `<div class="rnd${c.night ? " night" : ""}">
+        <div class="tm">${r.span || r.times.join(" &amp; ")}</div>
+        <div><div class="cn">${esc(c.name)} <span class="sub">· Round ${r.n}</span></div>
+          <div class="sub">${r.note ? esc(r.note) + " · " : ""}<a href="${map}">${esc(c.where)}</a> · par ${sum(c.par)} · ${esc(s.tee)} tees</div>
+          <div class="sub">${s.teams.n ? "Teams: " + roundTeams(r.id).map(t => `${esc(t.name)} (${esc(t.ids.map(nick).join(", ") || "–")})`).join(" vs ") + " · " + esc(fmtTeams(s.teams)) : "Teams not set yet"}</div>
+          <div class="sub">${gs.length ? gs.map(gameName).map(esc).join(" · ") : "Games not set yet"}${sb ? ` · ${sb} side bet${sb > 1 ? "s" : ""}` : ""}</div></div>
+        <div class="fee">${r.fee ? (r.approx ? "~" : "") + dollars(r.fee) : "TBD"}<div class="sub">${r.approx ? "all-in" : "per player"}</div></div>
+      </div>`;
+    });
+    h += `</section>`;
+  });
+  h += `<div class="card tot"><div><div class="sub">Green fees per player</div><div class="num">${dollars(fees)}</div></div><div class="sub">All five rounds. Eagle Mountain is approximate.</div></div>`;
+  return h;
+}
+function viewScores() {
+  if (!ui.rid) ui.rid = curRound();
+  const r = R(ui.rid), c = C[r.c], s = rset(r.id), t = c.tees[s.tee], ids = viewIds(r, s);
+  let h = `<div class="h"><div><h2>Scorecard</h2><div class="sub">${esc(c.name)} · ${esc(s.tee)} tees (${t.r}/${t.s}) · par ${sum(c.par)}${s.allow !== 100 ? ` · ${s.allow}% handicaps` : ""}</div></div>
+    <div class="row tight">${s.frozen ? `<span class="pill tq">Final</span>` : ""}${s.locked ? `<span class="pill rk">Locked</span>` : ""}${commish() ? `<button class="btn alt sm" data-act="rsetup">Round setup</button>` : ""}</div></div>`;
+  h += `<div class="chips" role="group" aria-label="Round">${ROUNDS.map(x => `<button class="chip" data-act="rid" data-r="${x.id}" aria-pressed="${x.id === r.id}">R${x.n} ${esc(C[x.c].name)}</button>`).join("")}</div>`;
+  h += `<div class="chips" role="group" aria-label="Group">${s.groups.map((g, i) => `<button class="chip" data-act="gi" data-g="${i}" aria-pressed="${ui.gi === i}">${grpLabel(r, i)} · ${esc(g.map(nick).join(", ") || "empty")}</button>`).join("")}<button class="chip" data-act="gi" data-g="-1" aria-pressed="${ui.gi === -1}">Everyone</button></div>`;
+  h += `<div class="chips" role="group" aria-label="View"><button class="chip" data-act="mode" data-m="hole" aria-pressed="${ui.mode === "hole"}">Hole by hole</button><button class="chip" data-act="mode" data-m="card" aria-pressed="${ui.mode === "card"}">Full card</button></div>`;
+  if (s.teams.n) h += teamBoard(r.id);
+  if (!ids.length) return h + `<div class="card empty">No one is in this group. ${commish() ? "Assign players in Round setup." : ""}</div>`;
+  return h + (ui.mode === "card" ? cardView(r, c, s, t, ids) : holeView(r, c, s, t, ids)) + changeLog(r.id);
+}
+function teamBoard(rid) {
+  const T = rset(rid).teams, x = teamEval(rid, roundTeams(rid), T.best, T.metric);
+  if (!x.rows.length) return `<div class="card note">Teams are on for this round but no one is assigned yet.</div>`;
+  const lead = x.rows.some(r => r.thru) ? x.rows[0].key : null;
+  return `<div class="card tb"><div class="sub">Team score · ${esc(fmtTeams(T))} a hole</div><div class="tbr">${x.rows.map(r => `<div class="tbi${lead != null && r.key === lead ? " lead" : ""}"><span class="tt t${r.i}">${esc(r.name)}</span><b class="num">${r.thru ? teamScore(x, r) : "–"}</b><span class="sub">${r.thru === 18 ? "Final" : r.thru ? "thru " + r.thru : "not started"} · ${esc(r.ids.map(nick).join(", "))}</span></div>`).join("")}</div></div>`;
+}
+function holeExtras(r, c, ids, h) {
+  const chip = (act, gid, v, label, on) => `<button class="chip${on ? " on" : ""}" data-act="${act}" data-id="${gid}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+  const out = [];
+  liveGames().filter(g => g.round === r.id && ["wolf", "snake", "bbb", "junk"].includes(g.type)).forEach(g => {
+    const mem = (g.order || g.players || []).filter(id => ids.includes(id) && P(id)); if (!mem.length) return;
+    if (g.type === "wolf" && g.order?.length === 4) { const W = g.order[h % 4], p = x18(xget(g.id))[h] || {};
+      out.push(`<div class="hx"><div class="hd"><b>Wolf:</b> ${esc(nick(W))} is the Wolf on this hole. Pick after tee shots.</div><div class="chips wrap">${g.order.filter(i => i !== W).map(i => chip("wolf", g.id, "p:" + i, "Partner " + nick(i), p.m === "p" && p.p === i)).join("")}${chip("wolf", g.id, "lone", "Lone Wolf 2×", p.m === "lone")}${chip("wolf", g.id, "blind", "Blind Wolf 3×", p.m === "blind")}</div></div>`); }
+    if (g.type === "snake") { const cur = x18(xget(g.id))[h] || "";
+      out.push(`<div class="hx"><div class="hd"><b>Snake:</b> last one to three-putt on this hole</div><div class="chips wrap">${g.players.map(i => chip("snake", g.id, i, nick(i), cur === i)).join("")}${chip("snake", g.id, "", "Nobody", !cur)}</div></div>`); }
+    if (g.type === "bbb") { const cur = x18(xget(g.id))[h] || {};
+      out.push(`<div class="hx"><div class="hd"><b>Bingo Bango Bongo</b></div>${[["bi", "Bingo: first on the green"], ["ba", "Bango: closest once all are on"], ["bo", "Bongo: first in the hole"]].map(([k, l]) => `<div class="sub">${l}</div><div class="chips wrap">${g.players.map(i => chip("bbb", g.id, k + ":" + i, nick(i), cur[k] === i)).join("")}</div>`).join("")}</div>`); }
+    if (g.type === "junk") { const kinds = JUNK.filter(([k]) => (g.kinds || JUNK.map(x => x[0])).includes(k));
+      out.push(`<div class="hx"><div class="hd"><b>Junk:</b> tap what each player earned${g.birdies !== false ? ". Birdies count automatically" : ""}</div>${mem.map(i => { const a = x18(xget(g.id + ":" + i))[h] || [], v = sc(r.id, i)[h]; return `<div class="jr"><b>${esc(nick(i))}</b><div class="chips wrap">${g.birdies !== false && v != null && v < c.par[h] ? `<span class="pill tq">${c.par[h] - v >= 2 ? "Eagle" : "Birdie"}</span>` : ""}${kinds.map(([k, l]) => chip("junk", g.id, i + ":" + k, l, a.includes(k))).join("")}</div></div>`; }).join("")}</div>`); }
+  });
+  return out.length ? `<div class="hxs">${out.join("")}</div>` : "";
+}
+/* The viewer's bets for this round, right on the scorecard: Nassau standing by nine, money if it ended now, presses. */
+function myBets(rid) {
+  const me = ui.me; if (!me || !P(me)) return "";
+  const gs = games().filter(g => g.round === rid && !g.no && inBet(g).includes(me)); if (!gs.length) return "";
+  const ud = (d, on) => !on ? "–" : d > 0 ? `<span class="up">${d} up</span>` : d < 0 ? `<span class="dn">${-d} down</span>` : "AS";
+  const rows = gs.map(g => {
+    const sides = g.a && g.b, opp = sides ? (g.a.includes(me) ? g.b : g.a) : null, short = gameName(g).split(" · ")[0];
+    const title = sides ? `vs ${esc(sideName(opp))}` : esc(short), tagline = sides ? `<span class="sub">${esc(short)}${g.side ? " · side bet" : ""}</span>` : g.side ? `<span class="sub">side bet</span>` : "";
+    if (!live(g)) return `<div class="mb"><div class="mbh"><span><b>${title}</b> ${tagline}</span><span class="pill gd">Not accepted</span></div><div class="sub">Waiting on ${esc(waitingOn(g).map(nick).join(" & "))} to accept</div></div>`;
+    const x = evalGame(g), m = (x.done ? x.money : x.proj)[me] || 0, sgn = g.a?.includes(me) ? 1 : -1;
+    const st = g.type === "nassau" && x.segs ? x.segs.map(sg => { const S = sg.s, ex = S.bets.slice(1).filter(b => b.start <= S.last).sort((a, b) => a.start - b.start);
+      return `${sg.nm} ${ud(S.bets[0].diff * sgn, S.last >= sg.from)}${ex.length ? ` (press ${ex.map(b => ud(b.diff * sgn, true)).join(", ")})` : ""}${S.done ? " final" : ""}`; }).join(" · ") : esc(x.lines[0] || x.status);
+    return `<div class="mb"><div class="mbh"><span><b>${title}</b> ${tagline}</span><span class="pill ${m > 0.004 ? "tq" : m < -0.004 ? "rk" : ""}" title="${x.done ? "Final" : "If it ended now"}">${money(m)}${x.done ? " final" : ""}</span></div><div class="mbs">${st}</div>${pressBlock(g, x)}</div>`;
+  }).join("");
+  return `<div class="mybets"><div class="hd">Your bets this round</div>${rows}</div>`;
+}
+function holeView(r, c, s, t, ids) {
+  const hI = Math.max(0, Math.min(17, ui.hole | 0)), par = c.par[hI];
+  const strip = [...Array(18)].map((_, i) => { const n = ids.filter(id => sc(r.id, id)[i] != null).length; const k = i === hI ? "cur" : n && n === ids.length ? "done" : n ? "part" : ""; return `<button class="${k}" data-act="goh" data-h="${i}" aria-label="Hole ${i + 1}">${i + 1}</button>`; }).join("");
+  const rows = ids.map(id => {
+    const a = sc(r.id, id), p = ph(r.id, id), st = strokes(p, c.hcp[hI]), v = a[hI], x = stat(r.id, id), nm = esc(nick(id));
+    return `<li><div class="pn"><b>${nm}</b> ${tag(r.id, id)}${st > 0 ? `<span class="dots" title="${st} stroke${st > 1 ? "s" : ""} here">${"●".repeat(st)}</span>` : ""}<small>${x.thru ? `${fp(x.ntp)} net, thru ${x.thru}` : "No scores yet"} · plays ${fh(p)}${(lg => lg.length ? ` · <b>changed by ${esc(nick(lg[lg.length - 1].by) || "someone")}</b>` : "")(holeLog(r.id, id, hI))}</small></div>
+      <div class="stp"><button data-act="sc" data-p="${id}" data-d="-1" aria-label="One fewer for ${nm}">−</button><button class="val ${cls(v, par)}" data-act="sc" data-p="${id}" data-d="0" aria-label="${nm} score">${v ?? "–"}</button><button data-act="sc" data-p="${id}" data-d="1" aria-label="One more for ${nm}">+</button></div></li>`;
+  }).join("");
+  return `<div class="card"><div class="hnav"><button data-act="hole" data-d="-1" aria-label="Previous hole">‹</button><div><b>Hole ${hI + 1}</b><span class="sub">Par ${par}${t.y ? ` · ${t.y[hI]} yds` : ""} · handicap ${c.hcp[hI]}</span></div><button data-act="hole" data-d="1" aria-label="Next hole">›</button></div>
+    <div class="strip">${strip}</div>
+    <ul class="prow">${rows}</ul>${myBets(r.id)}${holeExtras(r, c, ids, hI)}
+    <button class="btn next" data-act="hole" data-d="1">${hI < 17 ? `Next: hole ${hI + 2} ›` : "Back to hole 1"}</button></div>
+    <p class="sub">Tap the score to start at par, then use − and +. ● marks a handicap stroke on this hole.</p>`;
+}
+function cardView(r, c, s, t, ids) {
+  const H = [...Array(18).keys()], F = H.slice(0, 9), B = H.slice(9), part = (a, idx) => sum(idx.map(i => a[i]));
+  const head = `<tr><th class="l">Hole</th>${F.map(i => `<th>${i + 1}</th>`).join("")}<th>Out</th>${B.map(i => `<th>${i + 1}</th>`).join("")}<th>In</th><th>Tot</th><th>Net</th></tr>`;
+  const meta = (label, arr, tot) => `<tr class="meta"><td class="l">${label}</td>${F.map(i => `<td>${arr[i]}</td>`).join("")}<td>${tot ? part(arr, F) : ""}</td>${B.map(i => `<td>${arr[i]}</td>`).join("")}<td>${tot ? part(arr, B) : ""}</td><td>${tot ? sum(arr) : ""}</td><td></td></tr>`;
+  const body = ids.map(id => {
+    const a = sc(r.id, id), p = ph(r.id, id), x = stat(r.id, id), f = F.some(i => a[i] != null), b = B.some(i => a[i] != null);
+    const cell = i => { const st = strokes(p, c.hcp[i]); return `<td><button class="cell" data-act="goh" data-h="${i}" data-p="${id}" aria-label="${esc(nick(id))} hole ${i + 1}"><span class="sv ${cls(a[i], c.par[i])}${holeLog(r.id, id, i).length ? " ed" : ""}">${a[i] ?? ""}</span>${st > 0 ? `<i>${"•".repeat(st)}</i>` : ""}</button></td>`; };
+    return `<tr><td class="l"><b>${esc(nick(id))}</b> <span class="sub">${fh(p)}</span> ${tag(r.id, id)}</td>${F.map(cell).join("")}<td><b>${f ? part(a, F) : ""}</b></td>${B.map(cell).join("")}<td><b>${b ? part(a, B) : ""}</b></td><td><b>${x.thru ? x.g : ""}</b></td><td>${x.thru ? x.n : ""}</td></tr>`;
+  }).join("");
+  const mbk = myBets(r.id);
+  return `${mbk ? `<div class="card">${mbk}</div>` : ""}<div class="card scroll"><table class="sc">${head}${t.y ? meta(esc(s.tee), t.y, true) : ""}${meta("Par", c.par, true)}${meta("Hcp", c.hcp, false)}${body}</table></div>
+    <div class="legend sub"><span><span class="sv s-ea">2</span> eagle</span><span><span class="sv s-bi">3</span> birdie</span><span><span class="sv s-bo">5</span> bogey</span><span><span class="sv s-db">6</span> double+</span><span>• stroke</span><span><span class="sv ed">4</span> changed</span><span>Tap a score to edit it.</span></div>`;
+}
+function rankLabels(rows, key) { const out = []; rows.forEach((x, i) => { const k = key(x); const first = rows.findIndex(y => key(y) === k); const tie = rows.filter(y => key(y) === k).length > 1; out.push((tie ? "T" : "") + (first + 1)); }); return out; }
+function viewBoard() {
+  const L = ledger();
+  const rows = players().map(p => { let n = 0, g = 0, holes = 0; ROUNDS.forEach(r => { const x = stat(r.id, p.id); if (x.thru) { holes += x.thru; n += x.ntp; g += x.gtp; } }); return { p, n, g, holes, w: L[p.id]?.won || 0 }; })
+    .sort((a, b) => (b.holes > 0) - (a.holes > 0) || a.n - b.n || b.holes - a.holes);
+  const played = rows.filter(x => x.holes), pos = rankLabels(played, x => x.n);
+  // team points: 1 for a team win in a finished round, split on ties
+  const tp = {}, anyTeams = ROUNDS.some(r => rset(r.id).teams.n);
+  ROUNDS.forEach(r => { const T = rset(r.id).teams; if (!T.n) return; const x = teamEval(r.id, roundTeams(r.id), T.best, T.metric); if (!x.done) return; const top = x.rows.filter(t => t.key === x.rows[0].key); top.forEach(t => t.ids.forEach(id => tp[id] = (tp[id] || 0) + 1 / top.length)); });
+  const fpts = v => v ? (Math.round(v * 10) / 10).toString().replace(/\.0$/, "") : "–";
+  let h = `<div class="h"><div><h2>Leaderboard</h2><div class="sub">Net to par across every hole played this weekend${anyTeams ? ". Team pts: 1 for each round your team wins." : ""}</div></div></div>`;
+  h += `<div class="card scroll"><table><thead><tr><th>Pos</th><th class="l">Player</th><th>Holes</th><th>Net</th><th>Gross</th>${anyTeams ? "<th>Team pts</th>" : ""}<th>Bets</th></tr></thead><tbody>${rows.map((x, i) => `<tr><td>${x.holes ? pos[i] : "–"}</td><td class="l"><b>${esc(x.p.name)}</b></td><td>${x.holes || "–"}</td><td><b>${x.holes ? fp(x.n) : "–"}</b></td><td>${x.holes ? fp(x.g) : "–"}</td>${anyTeams ? `<td>${fpts(tp[x.p.id])}</td>` : ""}<td class="${x.w > 0.004 ? "up" : x.w < -0.004 ? "dn" : ""}">${Math.abs(x.w) > 0.004 ? money(x.w) : "–"}</td></tr>`).join("")}</tbody></table></div>`;
+  if (!ui.brid) ui.brid = curRound();
+  const r = R(ui.brid), c = C[r.c];
+  h += `<h3 class="sec">By round</h3><div class="chips" role="group" aria-label="Round">${ROUNDS.map(x => `<button class="chip" data-act="brid" data-r="${x.id}" aria-pressed="${x.id === r.id}">R${x.n} ${esc(C[x.c].name)}</button>`).join("")}</div>`;
+  if (rset(r.id).teams.n) h += teamBoard(r.id);
+  const rr = players().map(p => ({ p, x: stat(r.id, p.id), ph: ph(r.id, p.id) })).sort((a, b) => (b.x.thru > 0) - (a.x.thru > 0) || a.x.ntp - b.x.ntp || b.x.thru - a.x.thru);
+  const rp = rankLabels(rr.filter(y => y.x.thru), y => y.x.ntp);
+  h += `<div class="card scroll"><table><thead><tr><th>Pos</th><th class="l">Player</th><th>Thru</th><th>Gross</th><th>Net</th><th>Net to par</th></tr></thead><tbody>${rr.map((y, i) => `<tr><td>${y.x.thru ? rp[i] : "–"}</td><td class="l"><b>${esc(y.p.name)}</b> <span class="sub">${fh(y.ph)}</span></td><td>${y.x.thru ? (y.x.thru === 18 ? "F" : y.x.thru) : "–"}</td><td>${y.x.thru ? y.x.g : "–"}</td><td>${y.x.thru ? y.x.n : "–"}</td><td><b>${y.x.thru ? fp(y.x.ntp) : "–"}</b></td></tr>`).join("")}</tbody></table></div>
+    <p class="sub">${esc(c.name)} · Net uses each player's playing handicap for the tees in Round setup.</p>`;
+  return h;
+}
+function chipsMoney(m, proj) {
+  const e = Object.entries(m).filter(([id]) => P(id)).sort((a, b) => b[1] - a[1]); if (!e.length) return "";
+  return `<div class="mny">${proj ? `<span class="sub">If it ended now:</span>` : ""}${e.map(([id, a]) => `<span class="pill ${a > 0.004 ? "tq" : a < -0.004 ? "rk" : ""}">${esc(nick(id))} ${money(a)}</span>`).join("")}</div>`;
+}
+function gameCard(g) {
+  const x = evalGame(g);
+  return `<div class="g"><div class="gt"><h4>${esc(gameName(g))}${g.sample ? ` <span class="pill">sample</span>` : ""}</h4><span class="pill ${x.done ? "tq" : "gd"}">${esc(x.status)}</span></div>
+    <div class="sub">${esc(gameWho(g))}</div>
+    <details class="how"><summary>How it works</summary><p>${esc(GAMES.find(y => y.t === gkey(g))?.d || "")}</p></details>
+    ${x.lines.length ? `<ul>${x.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+    ${chipsMoney(x.done ? x.money : x.proj, !x.done)}
+    ${pressBlock(g, x)}
+    ${commish() ? `<div class="acts l"><button class="btn alt sm" data-act="delgame" data-id="${g.id}">Remove game</button></div>` : ""}</div>`;
+}
+function propCard(p) {
+  const me = ui.me, can = commish() || p.a.includes(me) || p.b.includes(me);
+  const side = (ids, st) => `${esc(ids.map(nick).join(", ") || "—")} <span class="sub">(${dollars(st)} each)</span>`;
+  const status = p.status === "a" ? `<span class="pill tq">Side A won</span>` : p.status === "b" ? `<span class="pill tq">Side B won</span>` : p.status === "push" ? `<span class="pill">Push</span>` : `<span class="pill gd">Open</span>`;
+  const btns = p.status === "open"
+    ? `<button class="btn sm" data-act="pres" data-id="${p.id}" data-v="a">Side A won</button><button class="btn sm" data-act="pres" data-id="${p.id}" data-v="b">Side B won</button><button class="btn alt sm" data-act="pres" data-id="${p.id}" data-v="push">Push</button>`
+    : `<button class="btn alt sm" data-act="pres" data-id="${p.id}" data-v="open">Reopen</button>`;
+  return `<div class="g"><div class="gt"><h4>${esc(p.text)}</h4>${status}</div>
+    <div class="vs"><div><span class="sub">Side A</span><br>${side(p.a, p.sa)}</div><div><span class="sub">Side B</span><br>${side(p.b, p.sb)}</div></div>
+    ${chipsMoney(propMoney(p), false)}
+    ${can ? `<div class="acts l">${btns}${commish() || p.by === me ? `<button class="btn alt sm" data-act="delprop" data-id="${p.id}">Delete</button>` : ""}</div>` : ""}
+    <div class="sub" style="margin-top:8px">Posted by ${esc(nick(p.by) || "someone")}${p.round ? ` · R${R(p.round).n} ${esc(C[R(p.round).c].name)}` : ""}${!can && !me ? " · Pick who you are (top right) to settle props you're in" : ""}</div></div>`;
+}
+/* Pending presses with their buttons, plus a Press button for any nine the viewer's side is losing. */
+function pressBlock(g, x) {
+  if (g.type !== "nassau" || !live(g) || !x?.segs) return "";
+  const me = ui.me, ids = inBet(g), side = g.a.includes(me) ? 1 : g.b.includes(me) ? -1 : 0, out = [], btns = [];
+  (g.presses || []).filter(p => !pressOn(g, p)).forEach(p => {
+    const left = ids.filter(id => !p.ok?.[id]), what = `${esc(nick(p.by))} pressed the ${SEGNM[p.seg]} from hole ${p.from + 1} (${dollars(segVal(g, p.seg))})`;
+    if (p.no) { out.push(`<div class="pr"><span class="sub">${what}. <b>${esc(nick(p.no.pid))} declined.</b></span>${ids.includes(me) ? `<button class="lnk" data-act="pdel" data-id="${g.id}" data-p="${p.id}">Dismiss</button>` : ""}</div>`); return; }
+    const b = left.includes(me) ? `<button class="btn sm" data-act="pacc" data-id="${g.id}" data-p="${p.id}">Accept press</button><button class="btn alt sm" data-act="pdec" data-id="${g.id}" data-p="${p.id}">Decline</button>`
+      : p.by === me ? `<button class="btn alt sm" data-act="pwd" data-id="${g.id}" data-p="${p.id}">Withdraw press</button>` : "";
+    out.push(`<div class="pr${left.includes(me) ? " ask" : ""}"><span class="sub"><b>${what}.</b> Waiting on ${esc(left.map(nick).join(" & "))}.</span>${b ? `<div class="acts l">${b}</div>` : ""}</div>`);
+  });
+  if (side) x.segs.forEach(sg => {
+    const S = sg.s, start = S.last + 1;
+    if (S.done || S.last < sg.from || start <= sg.from || start > sg.to) return;
+    const cur = S.bets.filter(b => b.start <= S.last).sort((a, b) => b.start - a.start)[0];
+    if (!cur || cur.diff * side >= 0) return;                       // only the side that's down presses
+    if ((g.presses || []).some(p => !p.no && p.seg === sg.k && (p.from === start || !pressOn(g, p)))) return;
+    btns.push(`<button class="btn alt sm" data-act="press" data-id="${g.id}" data-s="${sg.k}" data-h="${start}">Press the ${sg.k === "t" ? "overall" : sg.nm.toLowerCase()} from ${start + 1}</button>`);
+  });
+  return out.join("") + (btns.length ? `<div class="acts l">${btns.join("")}</div>` : "");
+}
+function sideCard(g) {
+  const me = ui.me, ids = inBet(g), mine = ids.includes(me), wait = waitingOn(g), on = live(g), r = R(g.round), x = on ? evalGame(g) : null, askMe = !g.no && wait.includes(me);
+  const pill = g.no ? `<span class="pill rk">Declined</span>` : wait.length ? `<span class="pill gd">Waiting on ${esc(wait.map(nick).join(" & "))}</span>` : `<span class="pill ${x.done ? "tq" : "gd"}">${esc(x.status)}</span>`;
+  const sig = id => { const s = g.ok?.[id]; return s ? `<span class="pill tq" title="Signed ${esc(when(s.at))}">✓ ${esc(nick(id))} · ${esc(when(s.at))}${g.late?.[id] ? ` · after ${g.late[id]} holes` : ""}</span>` : g.no?.pid === id ? `<span class="pill rk">✕ ${esc(nick(id))} declined</span>` : `<span class="pill">${esc(nick(id))}: not yet</span>`; };
+  const off = on && g.off ? ids.filter(id => g.off[id]) : [], need = ids.filter(id => !off.includes(id));
+  let btns = "";
+  if (askMe) btns += `<button class="btn sm" data-act="sacc" data-id="${g.id}">Accept bet</button><button class="btn alt sm" data-act="sdec" data-id="${g.id}">Decline</button>`;
+  if (on && mine) btns += g.off?.[me] ? `<button class="btn alt sm" data-act="sun" data-id="${g.id}">Keep the bet on</button>` : `<button class="btn alt sm" data-act="soff" data-id="${g.id}">Call it off</button>`;
+  if (!g.no && wait.length && me === g.by) btns += `<button class="btn alt sm" data-act="swd" data-id="${g.id}">Withdraw</button>`;
+  else if (g.no && (mine || commish())) btns += `<button class="btn alt sm" data-act="sdel" data-id="${g.id}">Remove</button>`;
+  else if (commish()) btns += `<button class="btn alt sm" data-act="delgame" data-id="${g.id}">Remove (commissioner)</button>`;
+  return `<div class="g${askMe ? " ask" : ""}"><div class="gt"><h4>${esc(gameName(g))}</h4>${pill}</div>
+    <div class="sub">${esc(gameWho(g))} · R${r.n} ${esc(C[r.c].name)}</div>
+    <details class="how"><summary>How it works</summary><p>${esc(GAMES.find(y => y.t === gkey(g))?.d || "")}</p></details>
+    ${on && x.lines.length ? `<ul>${x.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+    ${on ? chipsMoney(x.done ? x.money : x.proj, !x.done) + pressBlock(g, x) : ""}
+    ${askMe ? `<p style="margin:10px 0 0"><b>${esc(nick(g.by))} wants this bet with you.</b> It only counts once you accept.</p>` : ""}
+    ${off.length ? `<p class="sub" style="margin:10px 0 0">${esc(off.map(nick).join(" & "))} want${off.length > 1 ? "" : "s"} to call this off. It comes off the books once ${esc(need.map(nick).join(" & "))} agree${need.length > 1 ? "" : "s"} too.</p>` : ""}
+    <div class="sigs">${ids.map(sig).join("")}</div>
+    ${btns ? `<div class="acts l">${btns}</div>` : ""}
+    <div class="sub" style="margin-top:8px">Proposed by ${esc(nick(g.by) || "someone")} · ${esc(when(g.at))}${!me && !g.no && wait.length ? " · Pick who you are (top right) to accept bets you're in" : ""}</div></div>`;
+}
+function viewBets() {
+  let h = `<div class="h"><div><h2>Bets &amp; games</h2><div class="sub">Golf games and side bets score themselves from the scorecard. Side bets count once everyone in them accepts. Props are settled by the people in them.</div></div></div>`;
+  h += `<h3 class="sec">Golf games</h3>`;
+  const all = games().filter(g => !g.side);
+  if (!all.length && !commish()) h += `<div class="card empty">No golf games yet. The commissioner sets them up (Roster tab, then Commissioner).</div>`;
+  ROUNDS.forEach(r => {
+    const gs = all.filter(g => g.round === r.id); if (!gs.length && !commish()) return;
+    h += `<div class="rh"><b>R${r.n} · ${esc(C[r.c].name)}</b>${commish() ? `<button class="btn alt sm" data-act="addgame" data-r="${r.id}">+ Add game</button>` : ""}</div>`;
+    h += gs.map(gameCard).join("") || `<p class="sub">No games for this round yet.</p>`;
+  });
+  const sbs = sideBets(), rank = g => waitingOn(g).includes(ui.me) || pendPress(g).some(p => inBet(g).includes(ui.me) && !p.ok?.[ui.me]) ? 0 : g.no ? 3 : waitingOn(g).length ? 1 : 2, mineN = sbs.filter(g => waitingOn(g).includes(ui.me)).length;
+  h += `<div class="rh"><h3 class="sec" style="margin:0">Side bets</h3><button class="btn sm" data-act="sidebet">+ New side bet</button></div>`;
+  h += `<p class="sub" style="margin:-4px 0 10px">Your own bet with anyone on the trip, like a Nassau with one guy in round 1. Everyone in it signs off on their own phone before it counts.${Store.mode === "local" ? " In this preview you can switch who you are (top right) to try both sides." : ""}</p>`;
+  const myBets = ui.me ? sbs.filter(g => inBet(g).includes(ui.me)) : [], mineOnly = ui.sbf === "mine" && !!ui.me, shown = mineOnly ? myBets : sbs;
+  if (sbs.length) h += `<div class="chips" role="group" aria-label="Show side bets"><button class="chip" data-act="sbf" data-v="all" aria-pressed="${!mineOnly}">All bets · ${sbs.length}</button><button class="chip" data-act="sbf" data-v="mine" aria-pressed="${mineOnly}">My bets${ui.me ? " · " + myBets.length : ""}</button></div>`;
+  if (mineN) h += `<div class="card note"><b>${mineN} side bet${mineN > 1 ? "s are" : " is"} waiting on you.</b> Accept or decline below.</div>`;
+  h += shown.sort((a, b) => rank(a) - rank(b) || R(a.round).n - R(b.round).n || a.at - b.at).map(sideCard).join("") || `<div class="card empty">${mineOnly ? `You're not in any side bets yet. Tap All bets to see everyone else's.` : "No side bets yet."}</div>`;
+  h += `<div class="rh"><h3 class="sec" style="margin:0">Prop bets</h3><button class="btn sm" data-act="addprop">+ New prop</button></div>`;
+  const ps = props().sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || b.at - a.at);
+  h += ps.map(propCard).join("") || `<div class="card empty">No props yet. Anyone can post one, like "Brady breaks 85 at Cholla" or "Someone makes a birdie on SunRidge 17."</div>`;
+  return h;
+}
+/* Venmo payment links: venmo.com/u/<username>?txn=pay|charge&amount=&note= open the Venmo app with everything filled in. */
+const vh = s => String(s || "").trim().replace(/^@/, "").replace(/\s+/g, "");
+const vnote = ph => `Four Peaks Invitational 2027 ${ph === 2 ? "side bets" : "team payouts"}`;
+const venmoUrl = (handle, txn, amt, ph) => `https://venmo.com/u/${encodeURIComponent(handle)}?txn=${txn}&amount=${r2(amt).toFixed(2)}&note=${encodeURIComponent(vnote(ph))}`;
+const opened = new Set();   // Venmo links tapped on this phone, so the row can nudge "Mark paid"
+function transferRow(t, ph) {
+  const me = ui.me, toH = vh(P(t.to)?.venmo), fromH = vh(P(t.from)?.venmo), k = me + "|" + ph + "|" + t.from + ">" + t.to, mark = `data-act="paid" data-ph="${ph}" data-f="${t.from}" data-t="${t.to}" data-a="${t.amt}">Mark paid</button>`;
+  let sub = toH ? `Venmo @${esc(toH)}` : "", btns;
+  if (me === t.from) {
+    btns = toH ? `<a class="btn sm vpay" data-k="${k}" href="${esc(venmoUrl(toH, "pay", t.amt, ph))}" rel="noopener">Pay on Venmo</a><button class="btn alt sm" ${mark}` : `<button class="btn sm" ${mark}`;
+    if (!toH) sub = `${esc(nick(t.to))} hasn't added a Venmo username`;
+  } else if (me === t.to) {
+    btns = fromH ? `<a class="btn alt sm vpay" data-k="${k}" href="${esc(venmoUrl(fromH, "charge", t.amt, ph))}" rel="noopener">Request on Venmo</a><button class="btn sm" ${mark}` : `<button class="btn sm" ${mark}`;
+    sub = fromH ? `Venmo @${esc(fromH)}` : `${esc(nick(t.from))} hasn't added a Venmo username`;
+  } else btns = `<button class="btn sm" ${mark}`;
+  if (opened.has(k)) sub = `<b>Opened Venmo.</b> Tap Mark paid once it goes through.`;
+  return `<div class="tr"><div><b>${esc(nick(t.from))}</b> pays <b>${esc(nick(t.to))}</b>${sub ? `<div class="sub">${sub}</div>` : ""}</div><div class="num amt">${dollars(t.amt)}</div><div class="tb">${btns}</div></div>`;
+}
+function venmoForm() {
+  if (!ui.me) return pickMe(venmoForm);
+  const p = P(ui.me);
+  modal(`<h3>Your Venmo</h3><form id="f-venmo"><label for="v-h">Venmo username</label><input id="v-h" value="${esc(vh(p.venmo))}" maxlength="31" placeholder="@your-name" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p class="sub">The name after the @ on your Venmo profile. Saved for ${esc(p.name)} and shown to the group, so anyone who owes you can pay with one tap.</p>
+    <div class="acts"><button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);
+}
+function viewSettle() {
+  const L = ledger(), L1 = ledger(1), L2 = ledger(2), T1 = transfers(L1), T2 = transfers(L2), ps = players(), max = Math.max(1, ...ps.map(p => Math.abs(L[p.id].total)));
+  const open1 = liveGames().filter(g => !g.side && !evalGame(g).done).length;
+  const open2 = liveGames().filter(g => g.side && !evalGame(g).done).length + props().filter(p => p.status === "open").length, pend = sideBets().filter(g => !g.no && waitingOn(g).length).length;
+  const paidIn = ph => payments().some(x => (x.phase || 1) === ph), cls = v => v > 0.004 ? "up" : v < -0.004 ? "dn" : "";
+  const status = (T, ph) => T.length ? `<span class="pill gd">${T.length} payment${T.length > 1 ? "s" : ""} to go</span>` : paidIn(ph) ? `<span class="pill tq">All settled</span>` : "";
+  let h = `<div class="h"><div><h2>Settle up</h2><div class="sub">Two rounds of payments: team payouts first, then individual bets. Each one is netted on its own, so pay them as two separate Venmos.</div></div></div>`;
+  if (ui.me && L[ui.me]) {
+    const v = L[ui.me].total, a = L1[ui.me].total, b = L2[ui.me].total;
+    h += `<div class="card"><div class="sub">${esc(nick(ui.me))}, right now you're</div><div class="num big ${cls(v)}">${Math.abs(v) < 0.005 ? "even" : (v > 0 ? "up " : "down ") + dollars(Math.abs(v))}</div>
+      <div class="sub">Team payouts <b class="${cls(a)}">${money(a)}</b> · Individual bets <b class="${cls(b)}">${money(b)}</b></div></div>`;
+  }
+  const phase = (ph, T, head, note, empty) => `<div class="rh"><h3 class="sec" style="margin:0">${head}</h3>${status(T, ph)}</div><p class="sub" style="margin:-4px 0 10px">${note}</p>`
+    + (T.length ? `<div class="card">${T.map(t => transferRow(t, ph)).join("")}</div>` : `<div class="card empty">${paidIn(ph) ? "Everyone's square here." : empty}</div>`);
+  h += phase(1, T1, "First: team payouts", `Every game the commissioner set up: team games, skins, pots and the rest.${open1 ? ` ${open1} still being played.` : ""}`, "Nothing owed on team games yet.");
+  h += phase(2, T2, "Then: individual bets", `Side bets and props between players.${open2 ? ` ${open2} still open.` : ""}${pend ? ` ${pend} side bet${pend > 1 ? "s" : ""} waiting on sign-off ${pend > 1 ? "don't" : "doesn't"} count yet.` : ""}${T1.length && T2.length ? " Settle these once the team payouts are done." : ""}`, "Nothing owed on individual bets yet.");
+  const who = [...new Set([...T1, ...T2].flatMap(t => [t.from, t.to]))], miss = who.filter(id => !vh(P(id)?.venmo));
+  if (miss.length) h += `<p class="sub">No Venmo username yet for ${esc(miss.map(nick).join(", "))}. Each player can add their own below, or the commissioner can on the Roster tab.</p>`;
+  if (ui.me && P(ui.me)) { const mv = vh(P(ui.me).venmo); h += mv ? `<p class="sub">Your Venmo: @${esc(mv)} · <button class="lnk" data-act="venmo">Change</button></p>` : `<div class="card note"><b>Add your Venmo username</b> so the guys who owe you can pay in one tap.<div class="acts l"><button class="btn sm" data-act="venmo">Add my Venmo</button></div></div>`; }
+  const items = (p, ph) => { const it = L[p.id].items.filter(x => x.ph === ph); if (!it.length) return ""; const t = (ph === 1 ? L1 : L2)[p.id].total;
+    return `<li><b>${PHASES[ph]}</b><b class="${cls(t)}">${money(t)}</b></li>${it.map(x => `<li><span>${esc(x.label)}</span><span>${money(x.amt)}</span></li>`).join("")}`; };
+  h += `<h3 class="sec">Balances</h3><div class="card">${ps.map(p => { const v = L[p.id].total, w = Math.min(50, Math.abs(v) / max * 50), body = items(p, 1) + items(p, 2); return `<details class="bd"><summary class="bal"><span><b>${esc(nick(p.id))}</b></span><span class="bar"><i class="${v >= 0 ? "p" : "n"}" style="width:${w}%"></i></span><span class="amt ${cls(v)}">${money(v)}</span></summary>${body ? `<ul>${body}</ul>` : `<p class="sub">Nothing yet.</p>`}</details>`; }).join("")}</div><p class="sub">Each player's total across both phases. Tap a name to see where the money came from.</p>`;
+  const pays = payments().sort((a, b) => b.at - a.at);
+  if (pays.length) h += `<h3 class="sec">Payments</h3><div class="card">${pays.map(x => `<div class="tr"><div>${esc(nick(x.from))} paid ${esc(nick(x.to))}<div class="sub">${PHASES[x.phase || 1]} · ${esc(when(x.at))}</div></div><div class="num amt">${dollars(x.amt)}</div><button class="btn alt sm" data-act="unpay" data-id="${x.id}">Undo</button></div>`).join("")}</div>`;
+  return h;
+}
+function weekend() {
+  return players().map(p => { let n = 0, holes = 0; ROUNDS.forEach(r => { const x = stat(r.id, p.id); if (x.thru) { holes += x.thru; n += x.ntp; } }); return { p, n, holes }; })
+    .filter(x => x.holes).sort((a, b) => a.n - b.n || b.holes - a.holes);
+}
+function viewChamps() {
+  const w = weekend(), allFinal = ROUNDS.every(r => rset(r.id).frozen), pick = Store.get("champ:2027")?.pid, cm = commish();
+  const leaders = w.length ? w.filter(x => x.n === w[0].n) : [], started = w.length > 0;
+  let name, line;
+  if (pick && P(pick)) { name = P(pick).name; line = "Champion, awarded by the commissioner"; }
+  else if (allFinal && leaders.length) { name = leaders.map(x => x.p.name).join(" & "); line = `${leaders.length > 1 ? "Co-champions" : "Champion"} · ${fp(leaders[0].n)} net over ${leaders[0].holes} holes`; }
+  else if (started) { name = leaders.map(x => x.p.name).join(" & "); line = `${leaders.length > 1 ? "Tied for the lead" : "Leads"} at ${fp(leaders[0].n)} net through ${leaders[0].holes} holes`; }
+  else { name = "To be decided"; line = nextUp(); }
+  const done = !!pick || (allFinal && leaders.length);
+  let h = `<div class="h"><div><h2>Champions</h2><div class="sub">The Peak goes to the low net score over all five rounds.</div></div></div>`;
+  h += `<div class="card champ${done ? " won" : ""}">
+    <svg viewBox="0 0 160 170" class="peak" role="img" aria-label="The Peak trophy">
+      <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
+      <path d="M14 116L40 70L52 84L66 54L78 74L92 44L104 70L118 60L146 116Z" fill="url(#au)"/>
+      <path d="M92 44L104 70L118 60L146 116H98Z" fill="#000" opacity=".14"/>
+      <path d="M14 116L40 70L52 84L66 54L78 74L92 44" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".8"/>
+      <rect x="26" y="116" width="108" height="14" rx="2" fill="#7d311f"/>
+      <rect x="38" y="130" width="84" height="30" rx="2" fill="#4f1b11"/>
+      <rect x="54" y="138" width="52" height="12" rx="2" fill="url(#au)"/>
+    </svg>
+    <div><div class="sub">2027 · Fountain Hills, AZ · The first Four Peaks Invitational</div><div class="cn num">${esc(name)}</div><div>${esc(line)}</div>
+    ${cm ? `<label for="ch-pick">Award The Peak</label><select id="ch-pick"><option value="">Automatic: low net after all five rounds</option>${players().map(p => `<option value="${p.id}"${p.id === pick ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>` : ""}</div></div>`;
+  if (started) h += `<h3 class="sec">Race for The Peak</h3><div class="card">${w.slice(0, 5).map((x, i) => `<div class="tr"><div><b>${esc(x.p.name)}</b><div class="sub">${x.holes} holes</div></div><div class="num amt">${fp(x.n)}</div><span class="pill${i === 0 ? " gd" : ""}">${rankLabels(w, y => y.n)[i]}</span></div>`).join("")}</div>`;
+  h += `<h3 class="sec">Past winners</h3>`;
+  h += HISTORY.length ? `<div class="card">${HISTORY.map(x => `<div class="tr"><div><b>${esc(x.who.join(" · "))}</b><div class="sub">${esc(x.where)}${x.note ? " · " + esc(x.note) : ""}</div></div><div class="num amt">${x.year}</div><span></span></div>`).join("")}</div>`
+    : `<div class="card empty">This is year one. Every winner of The Peak gets listed here, starting with whoever takes it home in January.</div>`;
+  return h;
+}
+function viewRoster() {
+  const ps = players(), miss = ps.filter(p => p.index == null || p.index === "").length;
+  let h = `<div class="h"><div><h2>Roster</h2><div class="sub">Handicap index, and the strokes each player gets in every round</div></div>
+    <div class="row tight">${commish() ? `<button class="btn sm" data-act="addp">+ Add player</button><button class="btn alt sm" data-act="commish">Exit commissioner</button>` : `<button class="btn alt sm" data-act="commish">Commissioner</button>`}</div></div>`;
+  if (miss) h += `<div class="card note">${miss === ps.length ? "No one has" : miss + (miss > 1 ? " players don't have" : " player doesn't have")} a handicap index yet, so they play at scratch and net equals gross.${commish() ? " Tap a name to add it." : " The commissioner adds them."}</div>`;
+  const cm = commish(), fa = a => a > 0 ? "+" + a : a < 0 ? "−" + (-a) : "0";
+  const ixTxt = p => p.index == null || p.index === "" ? "–" : esc(p.index < 0 ? "+" + (-p.index) : p.index);
+  h += `<div class="card scroll"><table class="ros"><thead><tr><th class="l">Player</th><th>Index</th><th>Adjust</th>${ROUNDS.map(r => `<th>R${r.n}<br><span class="sub">${rset(r.id).frozen ? "Final" : esc(C[r.c].name.split(" ")[0])}</span></th>`).join("")}</tr></thead><tbody>${ps.map(p => { const a = Number(p.adj) || 0; return `<tr><td class="l">${cm ? `<button class="lnk" data-act="editp" data-p="${p.id}">${esc(p.name)}</button>` : `<b>${esc(p.name)}</b>`}</td>
+    <td>${cm ? `<input class="ix" id="ix-${p.id}" data-p="${p.id}" type="number" step="0.1" inputmode="decimal" value="${p.index ?? ""}" aria-label="${esc(p.name)} handicap index">` : ixTxt(p)}</td>
+    <td>${cm ? `<span class="stp sm"><button data-act="adj" data-p="${p.id}" data-d="-1" aria-label="One fewer stroke for ${esc(p.name)}">−</button><b>${fa(a)}</b><button data-act="adj" data-p="${p.id}" data-d="1" aria-label="One more stroke for ${esc(p.name)}">+</button></span>` : a ? fa(a) : "–"}</td>
+    ${ROUNDS.map(r => { const tg = tag(r.id, p.id) ? "<br>" + tag(r.id, p.id) : ""; return rset(r.id).frozen ? `<td class="fz" title="Final: played at this handicap">${fh(ph(r.id, p.id))}${tg}</td>` : `<td><b>${fh(ph(r.id, p.id))}</b>${tg}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  h += cm ? `<p class="sub">Type a new index, or use Adjust to add or take away strokes in every round. Plus handicaps are negative, like -1.2. The round columns show the strokes each player gets.</p>`
+          : `<p class="sub">The round columns show the strokes each player gets. To change an index or add an adjustment, tap Commissioner.</p>`;
+  if (ROUNDS.some(r => rset(r.id).frozen)) h += `<p class="sub">Rounds marked Final keep the strokes they were played with. Index and adjustment changes only apply to rounds still to play.</p>`;
+  h += `<p class="sub">Playing handicap = index × slope ÷ 113 + (course rating − par), times the round's allowance, plus any adjustment.</p>`;
+  return h;
+}
+
+/* ---------- modals ---------- */
+const M = $("modal"); let afterMe = null, onYes = null;
+function modal(html) { M.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; M.hidden = false; const f = M.querySelector("input:not([type=checkbox]),select,button"); f && f.focus(); }
+function closeModal() { M.hidden = true; M.innerHTML = ""; }
+function ask(title, body, yes, fn) { onYes = fn; modal(`<h3>${title}</h3><p>${body}</p><div class="acts"><button class="btn alt" data-act="close">Cancel</button><button class="btn" data-act="yes">${yes}</button></div>`); }
+let tt = 0; function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 2600); }
+/* Player PINs: picking a name asks for that player's 4-digit PIN, or to set one the first time.
+   Only a salted hash is stored with the player, and this phone remembers who signed in (fh27-auth).
+   It keeps friends honest; it isn't bank-grade security. */
+const AUTH = "fh27-auth";
+async function pinHash(pid, pin) {
+  const t = `fh27|${pid}|${pin}`;
+  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  catch { let h = 5381; for (const ch of t) h = (Math.imul(h, 33) ^ ch.charCodeAt(0)) >>> 0; return "d" + h.toString(16); }
+}
+const authed = pid => { const a = jget(AUTH), p = P(pid); return !!(p?.pin && a?.pid === pid && a.h === p.pin); };
+function signIn(pid) { ui.me = pid; closeModal(); render(); const f = afterMe; afterMe = null; f && f(); }
+let pinMiss = 0, pinWait = 0;
+function mePin(pid) {
+  const p = P(pid); if (!p) return;
+  const set = !p.pin, box = id => `<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required>`;
+  modal(`<h3>${set ? "Set your PIN" : `Hi, ${esc(nick(pid))}`}</h3><form id="f-me" data-p="${pid}">
+    <label for="m-pin">${set ? `Pick a 4-digit PIN for ${esc(p.name)}` : "Your 4-digit PIN"}</label>${box("m-pin")}
+    ${set ? `<label for="m-pin2">Type it again</label>${box("m-pin2")}` : ""}
+    <p class="sub">${set ? "It stops anyone else from accepting bets, pressing or signing off as you. This phone remembers you, so you only type it once. If you forget it, the commissioner can reset it." : "This phone remembers you after this. Not you? Go back and pick your own name."}</p>
+    <div class="acts"><button type="button" class="btn alt" data-act="meback">Back</button><button class="btn">${set ? "Save PIN" : "That's me"}</button></div></form>`);
+}
+function pickMe(then) {
+  if (then !== undefined) afterMe = then || null;
+  modal(`<h3>Who are you?</h3><p class="sub">Pick your name, then enter your 4-digit PIN (or set one the first time). It shows your balance and keeps anyone else from accepting bets as you.</p><div class="mepick">${players().map(p => `<button class="btn alt" data-act="setme" data-p="${p.id}">${esc(p.name)}</button>`).join("")}</div><div class="acts"><button class="btn alt" data-act="close">Close</button></div>`);
+}
+const GAMES = [
+  { t: "nassau", g: "Classic", who: "2–4", n: "Nassau", d: "Three bets in one: front 9, back 9 and overall. 1 vs 1 or 2 vs 2 best ball. The side that's down can press from the scorecard, or turn on auto-press." },
+  { t: "skins", g: "Classic", who: "2+", n: "Skins", d: "Low score on a hole wins it outright. Tied holes carry over and the pot is split by skins won." },
+  { t: "match", g: "Classic", who: "2–4", n: "Match play", d: "Win the most holes over 18. 1 vs 1 or 2 vs 2 best ball, one bet. The side that's down can press from the scorecard." },
+  { t: "pot", g: "Classic", who: "2+", n: "Stroke play pot", d: "Lowest net or gross total for the round takes the pot." },
+  { t: "stableford", g: "Classic", who: "2+", n: "Stableford", d: "Points for your net score on each hole: bogey 1, par 2, birdie 3, eagle 4. Most points wins." },
+  { t: "quota", g: "Classic", who: "2+", n: "Quota", d: "Bogey 1, par 2, birdie 4, eagle 8 on gross scores. Your quota is 36 minus your handicap. Beat it by the most to win." },
+  { t: "wolf", g: "Foursome", who: "4", n: "Wolf", d: "The Wolf rotates each hole and picks a partner after watching tee shots, or goes Lone Wolf (2×) or Blind Wolf (3×) against the other three." },
+  { t: "vegas", g: "Foursome", who: "4", n: "Vegas", d: "Partners' scores become a two-digit number, low first (a 4 and a 5 make 45). The difference is paid per point. A birdie can flip the other side's number." },
+  { t: "sixes", g: "Foursome", who: "4", n: "Sixes (round robin)", d: "Three 6-hole best-ball matches, 2 vs 2, with new partners every six holes so everyone plays with everyone." },
+  { t: "team", g: "Foursome", who: "Teams", n: "Team best ball", d: "Uses this round's teams and team score from Round setup. Losing team pays, winning team splits." },
+  { t: "nines", g: "Any group", who: "3–4", n: "Nines (5-3-1)", d: "Nine points a hole: 5 for low, 3 for second, 1 for third (0 for fourth). Ties split. Pay the point differences." },
+  { t: "rabbit", g: "Any group", who: "3+", n: "Rabbit", d: "Win a hole outright to catch the rabbit. Anyone else winning a hole sets it free. Hold it after 9 and after 18 and everyone pays you." },
+  { t: "bbb", g: "Any group", who: "3–4", n: "Bingo Bango Bongo", d: "Three points a hole: first on the green, closest once all are on, first in the hole. Tap them in on the scorecard." },
+  { t: "snake", g: "Any group", who: "3+", n: "Snake", d: "Whoever three-putts takes the snake. The last one holding it after 18 pays everyone. Tap three-putts in on the scorecard." },
+  { t: "junk", g: "Any group", who: "2+", n: "Junk (dots)", d: "Greenies, sandies, chip-ins, poleys, barkies and birdies each earn a dot. Every dot collects from everyone else." }
+];
+function gamePicker(rid) {
+  const r = R(rid), grs = [...new Set(GAMES.map(x => x.g))];
+  modal(`<h3>Pick a game</h3><p class="sub">Round ${r.n} · ${esc(C[r.c].name)}. Each one scores itself from the scorecard.</p>
+    ${grs.map(gr => `<div class="gl"><div class="hd">${gr === "Classic" ? "Classics" : gr === "Foursome" ? "For a foursome" : "Any group"}</div>${GAMES.filter(x => x.g === gr).map(x => `<button class="gpick" data-act="gpick" data-r="${rid}" data-t="${x.t}"><b>${x.n}</b><span class="pill">${x.who}</span><span class="sub">${x.d}</span></button>`).join("")}</div>`).join("")}
+    <div class="acts"><button class="btn alt" data-act="close">Close</button></div>`);
+}
+const SIDE_TOP = ["nassau", "match", "pot"];
+function sidePicker(rid) {
+  if (!ui.me) return pickMe(() => sidePicker(rid));
+  const open = ROUNDS.filter(x => !rset(x.id).frozen);
+  if (!open.length) return toast("Every round is final");
+  const r = open.find(x => x.id === rid) || open.find(x => x.id === curRound()) || open[0];
+  const btn = x => `<button class="gpick" data-act="gpick" data-side="1" data-r="${r.id}" data-t="${x.t}"><b>${x.n}</b><span class="pill">${x.who}</span><span class="sub">${x.d}</span></button>`;
+  modal(`<h3>New side bet</h3><p class="sub">You and anyone else on the trip. It scores itself from the scorecard and counts once everyone in it accepts on their phone.</p>
+    <label>Round</label><div class="chips wrap" role="group" aria-label="Round">${open.map(x => `<button class="chip" data-act="sbr" data-r="${x.id}" aria-pressed="${x.id === r.id}">R${x.n} ${esc(C[x.c].name)}</button>`).join("")}</div>
+    <div class="gl"><div class="hd">Head to head</div>${GAMES.filter(x => SIDE_TOP.includes(x.t)).map(btn).join("")}</div>
+    <div class="gl"><div class="hd">More games</div>${GAMES.filter(x => !SIDE_TOP.includes(x.t) && x.t !== "team").map(btn).join("")}</div>
+    <div class="acts"><button class="btn alt" data-act="close">Close</button></div>`);
+}
+function gameForm(rid, t, side) {
+  const r = R(rid), ps = players(), G = GAMES.find(x => x.t === t) || GAMES[0], s = rset(rid), T = s.teams, rt = !side && t === "team" && T.n >= 2;
+  const num = (id, label, v, step = 1) => `<div><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${v}"></div>`;
+  const net = `<label class="ck"><input id="g-net" type="checkbox" checked> Net (use handicap strokes)</label>`;
+  const payout = `<div><label for="g-pay">Payout</label><select id="g-pay"><option value="100">Winner takes all</option><option value="60,40">60 / 40</option><option value="50,30,20">50 / 30 / 20</option></select></div>`;
+  const F = {
+    nassau: `<div class="row">${num("g-vf", "Front 9 ($)", 10)}${num("g-vb", "Back 9 ($)", 10)}${num("g-vt", "Overall ($)", 10)}</div><label class="ck"><input id="g-press" type="checkbox"> Auto-press when a side goes 2 down</label>${net}<p class="sub">Amounts are per player. Strokes come off the low man.</p>`,
+    match: `<div class="row">${num("g-vt", "$ per player", 20)}</div>${net}<p class="sub">Strokes come off the low man.</p>`,
+    skins: `<div class="row">${num("g-buy", "Buy-in per player ($)", 20)}</div><label class="ck"><input id="g-carry" type="checkbox" checked> Carry tied holes over</label>${net}`,
+    pot: `<div class="row"><div><label for="g-score">Scoring</label><select id="g-score"><option value="net">Low net</option><option value="gross">Low gross</option></select></div>${num("g-buy", "Buy-in ($)", 20)}${payout}</div>`,
+    stableford: `<div class="row">${num("g-buy", "Buy-in ($)", 20)}${payout}</div>`,
+    quota: `<div class="row">${num("g-buy", "Buy-in ($)", 20)}${payout}</div>`,
+    wolf: `<div class="row">${num("g-val", "$ per point", 2)}</div>${net}<p class="sub">Partners win: +1 point each, losers −1. Lone Wolf wins or loses 2 points against each player, Blind Wolf 3. Ties push. The Wolf picks on the scorecard each hole.</p>`,
+    vegas: `<div class="row">${num("g-val", "$ per point", 0.25, 0.05)}</div><label class="ck"><input id="g-flip" type="checkbox" checked> A birdie flips the other side's number (high digit first)</label>${net}<p class="sub">Vegas swings fast. 25¢ a point is a common stake.</p>`,
+    sixes: `<div class="row">${num("g-val", "$ per match, per player", 10)}</div>${net}<p class="sub">Holes 1–6: 1st & 2nd vs 3rd & 4th. Holes 7–12: 1st & 3rd vs 2nd & 4th. Holes 13–18: 1st & 4th vs 2nd & 3rd.</p>`,
+    nines: `<div class="row">${num("g-val", "$ per point", 1)}</div>${net}`,
+    rabbit: `<div class="row">${num("g-val", "Each player pays the holder ($)", 10)}</div>${net}`,
+    bbb: `<div class="row">${num("g-val", "$ per point", 1)}</div>`,
+    snake: `<div class="row">${num("g-val", "Holder pays each player ($)", 5)}</div>`,
+    junk: `<div class="row">${num("g-val", "$ per dot", 1)}</div><label>Dots that count</label>${JUNK.map(([k, l]) => `<label class="ck"><input id="g-j-${k}" type="checkbox" checked> ${l}</label>`).join("")}<label class="ck"><input id="g-bird" type="checkbox" checked> Birdies, automatic from the scorecard (eagles count 2)</label>`,
+    team: rt ? `<div class="card note" style="margin:12px 0 0">Uses this round's teams and team score (${esc(fmtTeams(T))} a hole), and follows any change you make in Round setup.<div style="margin-top:6px">${roundTeams(rid).map(x => `<div><span class="tt t${x.i}">${esc(x.name)}</span> ${esc(x.ids.map(nick).join(", ") || "no one yet")}</div>`).join("")}</div></div><div class="row">${num("g-val", "$ per man", 20)}</div><p class="sub">Everyone on a losing team pays this. The winning team splits it.</p>`
+      : `<p class="sub" style="margin-top:10px">Tip: set this round's teams in Round setup and this game will use them. Or pick two sides here.</p><div class="row"><div><label for="g-best">Scores that count</label><select id="g-best"><option value="1">Best 1 a hole</option><option value="2" selected>Best 2 a hole</option><option value="3">Best 3 a hole</option></select></div>${num("g-val", "$ per man", 20)}</div>${net}`
+  };
+  const mode = ["nassau", "match", "vegas"].includes(t) || (t === "team" && !rt) ? "sides" : ["wolf", "sixes"].includes(t) ? "order" : rt ? "none" : "in";
+  const grp = s.groups[0] || [], grpGame = ["nines", "rabbit", "bbb", "snake"].includes(t), dIn = p => side ? p.id === ui.me : grpGame ? grp.includes(p.id) : true;
+  const fill = `<div class="acts l" style="margin-top:0">${s.groups.map((g, i) => `<button type="button" class="btn alt sm" data-act="gfill" data-g="${i}">${grpLabel(r, i)}</button>`).join("")}${mode === "in" ? `<button type="button" class="btn alt sm" data-act="gfill" data-g="-1">Everyone</button>` : ""}</div>`;
+  let pick = "";
+  if (mode === "in") pick = `<label>Who's playing</label>${fill}<div class="pick">${ps.map(p => `<span>${esc(p.name)}</span><select id="g-p-${p.id}" aria-label="${esc(p.name)}"><option value="in"${dIn(p) ? " selected" : ""}>In</option><option value=""${dIn(p) ? "" : " selected"}>Out</option></select>`).join("")}</div>`;
+  if (mode === "sides") pick = `<label>${side ? "Who's in it" : "Sides"}</label><div class="pick">${ps.map(p => `<span>${esc(p.name)}${side && p.id === ui.me ? " (you)" : ""}</span><select id="g-p-${p.id}" aria-label="${esc(p.name)}"><option value="">Out</option><option value="a"${side && p.id === ui.me ? " selected" : ""}>${t === "team" ? "Team A" : "Side A"}</option><option value="b">${t === "team" ? "Team B" : "Side B"}</option></select>`).join("")}</div>${side ? `<p class="sub">Put the other player on Side B. For 2 vs 2 best ball, add a partner on each side.</p>` : ""}`;
+  if (mode === "order") pick = `<label>Tee order (sets the ${t === "wolf" ? "Wolf rotation" : "partner rotation"})</label>${fill}<div class="pick">${[0, 1, 2, 3].map(i => `<span>${["1st", "2nd", "3rd", "4th"][i]}</span><select id="g-o-${i}" aria-label="${["1st", "2nd", "3rd", "4th"][i]} on the tee">${ps.map(p => `<option value="${p.id}"${(grp[i] || ps[i]?.id) === p.id ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>`).join("")}</div>`;
+  modal(`<h3>${side ? "Side bet: " : ""}${G.n}</h3><p class="sub">Round ${r.n} · ${esc(C[r.c].name)}</p><p class="gdesc">${G.d}</p>
+    <form id="f-game" data-r="${rid}" data-t="${t}" data-ur="${rt ? 1 : ""}" data-mode="${mode}" data-side="${side ? 1 : ""}">${F[t]}${pick}
+    ${side ? `<div class="card note" style="margin:14px 0 0">Sending it counts as your sign-off. Everyone else in the bet has to accept it on their own phone before it counts, and once it's on, it can only be called off if everyone agrees.</div>` : ""}
+    <div class="acts"><button type="button" class="btn alt" data-act="${side ? "sidebet" : "addgame"}" data-r="${rid}">Back</button><button class="btn">${side ? "Send for sign-off" : "Add game"}</button></div></form>`);
+}
+function propForm() {
+  if (!ui.me) return pickMe(propForm);
+  modal(`<h3>New prop bet</h3><form id="f-prop">
+    <label for="p-text">The bet</label><input id="p-text" maxlength="120" placeholder="Brady breaks 85 at Cholla" required>
+    <label for="p-round">Round</label><select id="p-round"><option value="">Whole trip</option>${ROUNDS.map(r => `<option value="${r.id}">R${r.n} · ${esc(C[r.c].name)}</option>`).join("")}</select>
+    <label>Who's on which side</label><div class="pick">${players().map(p => `<span>${esc(p.name)}</span><select id="p-s-${p.id}" aria-label="${esc(p.name)}"><option value="">Out</option><option value="a"${p.id === ui.me ? " selected" : ""}>Side A: it happens</option><option value="b">Side B: it doesn't</option></select>`).join("")}</div>
+    <div class="row"><div><label for="p-sa">Side A risks ($ each)</label><input id="p-sa" type="number" inputmode="decimal" min="0" value="20"></div><div><label for="p-sb">Side B risks ($ each)</label><input id="p-sb" type="number" inputmode="decimal" min="0" value="20"></div></div>
+    <p class="sub">Same amount both ways is an even-money bet. With more than one person on a side, the losers' money is split evenly among the winners.</p>
+    <div class="acts"><button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn">Post it</button></div></form>`);
+}
+function playerForm(pid) {
+  const p = pid ? P(pid) : { name: "", nick: "", index: "", team: "", venmo: "" };
+  modal(`<h3>${pid ? "Edit player" : "Add player"}</h3><form id="f-player" data-p="${pid || ""}">
+    <label for="e-name">Full name</label><input id="e-name" value="${esc(p.name)}" required maxlength="40">
+    <div class="row"><div><label for="e-nick">Shown as</label><input id="e-nick" value="${esc(p.nick || "")}" maxlength="16" placeholder="First name"></div><div><label for="e-index">Handicap index</label><input id="e-index" type="number" step="0.1" inputmode="decimal" value="${p.index ?? ""}" placeholder="12.4"></div></div>
+    <p class="sub">Plus handicap? Enter it as a negative number, like -1.2.</p>
+    <div class="row"><div><label for="e-venmo">Venmo (optional)</label><input id="e-venmo" value="${esc(p.venmo || "")}" maxlength="30" placeholder="@handle"></div></div>
+    ${pid ? `<p class="sub">${p.pin ? `${esc(p.nick || p.name)} has a PIN set. <button type="button" class="lnk" data-act="pinreset" data-p="${pid}">Reset PIN</button>` : "No PIN yet. He sets one the first time he picks his name."}</p>` : ""}
+    <div class="acts">${pid ? `<button type="button" class="btn alt" data-act="delp" data-p="${pid}">Remove</button>` : ""}<button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);
+}
+function roundDraft(rid) {
+  const s = rset(rid), T = s.teams, ps = players();
+  return { tee: s.tee, allow: s.allow, lock: s.locked, grp: Object.fromEntries(ps.map(p => [p.id, Math.max(0, s.groups.findIndex(g => g.includes(p.id)))])), tn: T.n, names: T.names.slice(), of: { ...T.of }, best: T.best, metric: T.metric };
+}
+function readRound(rid) {
+  const d = roundDraft(rid), ps = players();
+  d.tee = val("rs-tee") || d.tee; d.allow = Number(val("rs-allow")) || d.allow; d.lock = !!$("rs-lock")?.checked;
+  ps.forEach(p => { if ($("rs-g-" + p.id)) d.grp[p.id] = Number(val("rs-g-" + p.id)) || 0; if ($("rs-t-" + p.id)) { const v = val("rs-t-" + p.id); if (v === "") delete d.of[p.id]; else d.of[p.id] = Number(v); } });
+  if ($("rs-tn")) d.tn = Number(val("rs-tn")) || 0;
+  for (let i = 0; i < 4; i++) if ($("rs-tname-" + i)) d.names[i] = val("rs-tname-" + i).trim();
+  if ($("rs-best")) d.best = Number(val("rs-best")); if ($("rs-metric")) d.metric = val("rs-metric");
+  return d;
+}
+function roundForm(rid, dr) {
+  const r = R(rid), c = C[r.c], s = rset(rid), d = dr || roundDraft(rid), ps = players();
+  const tsel = p => `<select id="rs-t-${p.id}" aria-label="${esc(p.name)} team"><option value="">No team</option>${Array.from({ length: d.tn }, (_, i) => `<option value="${i}"${d.of[p.id] === i ? " selected" : ""}>${esc(d.names[i] || "Team " + (i + 1))}</option>`).join("")}</select>`;
+  const gsel = p => `<select id="rs-g-${p.id}" aria-label="${esc(p.name)} group">${r.times.map((tm, i) => `<option value="${i}"${d.grp[p.id] === i ? " selected" : ""}>${grpLabel(r, i)}</option>`).join("")}</select>`;
+  modal(`<h3>Round ${r.n} setup</h3><p class="sub">${esc(c.name)}</p><form id="f-round" data-r="${rid}">
+    <div class="row"><div><label for="rs-tee">Tees</label><select id="rs-tee">${Object.entries(c.tees).map(([k, t]) => `<option value="${k}"${k === d.tee ? " selected" : ""}>${k} · ${t.r}/${t.s}${t.y ? " · " + sum(t.y) + " yds" : ""}</option>`).join("")}</select></div>
+    <div><label for="rs-allow">Handicap allowance</label><select id="rs-allow">${[100, 90, 85, 80, 75].map(a => `<option value="${a}"${a === d.allow ? " selected" : ""}>${a}%</option>`).join("")}</select></div></div>
+    <div class="row"><div><label for="rs-tn">Teams this round</label><select id="rs-tn">${[[0, "No teams"], [2, "2 teams"], [3, "3 teams"], [4, "4 teams"]].map(([v, l]) => `<option value="${v}"${v === d.tn ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    ${d.tn ? `<div><label for="rs-best">Team score a hole</label><select id="rs-best">${[[1, "Best 1"], [2, "Best 2"], [3, "Best 3"], [0, "All scores"]].map(([v, l]) => `<option value="${v}"${v === d.best ? " selected" : ""}>${l}</option>`).join("")}</select></div><div><label for="rs-metric">Counting</label><select id="rs-metric">${[["net", "Net strokes"], ["gross", "Gross strokes"], ["stableford", "Stableford (net points)"]].map(([v, l]) => `<option value="${v}"${v === d.metric ? " selected" : ""}>${l}</option>`).join("")}</select></div>` : ""}</div>
+    ${d.tn ? `<div class="row">${Array.from({ length: d.tn }, (_, i) => `<div><label for="rs-tname-${i}">Team ${i + 1} name</label><input id="rs-tname-${i}" maxlength="20" value="${esc(d.names[i] || "")}" placeholder="Team ${i + 1}"></div>`).join("")}</div>` : ""}
+    <label>${d.tn ? "Groups and teams" : "Groups"}</label>
+    <div class="${d.tn ? "pick3" : "pick"}">${d.tn ? `<span></span><span class="hd">Group</span><span class="hd">Team</span>` : ""}${ps.map(p => `<span>${esc(p.name)}</span>${gsel(p)}${d.tn ? tsel(p) : ""}`).join("")}</div>
+    ${d.tn ? `<div class="acts l"><button type="button" class="btn alt sm" data-act="tgroups">Teams = groups</button><button type="button" class="btn alt sm" data-act="tshuffle">Balance by handicap</button></div>` : ""}
+    <label class="ck"><input id="rs-lock" type="checkbox"${d.lock ? " checked" : ""}> Lock this round (no more score changes)</label>
+    ${s.frozen ? `<div class="card note" style="margin:14px 0 0">This round is final, so its handicaps are locked in at the strokes it was played with. Changing indexes, tees or the allowance won't change them.<label class="ck"><input id="rs-recalc" type="checkbox"> Recalculate this round's handicaps from today's indexes, tees and allowance</label></div>` : ""}
+    ${Store.mode === "local" ? `<div class="card note" style="margin:16px 0 0"><b>Preview only.</b> Try the app with made-up scores.<div class="acts l"><button type="button" class="btn alt sm" data-act="sample" data-r="${rid}">Fill sample scores &amp; games</button><button type="button" class="btn alt sm" data-act="clearr" data-r="${rid}">Clear this round</button></div></div>` : ""}
+    <div class="acts"><button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);
+}
+function pinForm() {
+  modal(`<h3>Commissioner</h3><form id="f-pin"><label for="c-pin">PIN</label><input id="c-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><p class="sub">Unlocks roster edits, round setup, adding games and locking rounds.</p><div class="acts"><button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn">Unlock</button></div></form>`);
+}
+
+/* ---------- sample data (preview only) ---------- */
+function sample(rid) {
+  const c = C[R(rid).c], ps = players();
+  ps.forEach(p => {
+    const base = (p.index == null || p.index === "" ? 14 : Number(p.index)) / 18;
+    Store.set(`score:${rid}:${p.id}`, c.par.map(par => par + Math.max(-1, Math.min(4, Math.round(base + Math.random() * 2.4 - 1.15)))));
+  });
+  freezeIfDone(rid);
+  const ids = ps.map(p => p.id), now = Date.now();
+  Store.set("game:s1" + rid, { id: "s1" + rid, round: rid, type: "skins", players: ids, buy: 20, carry: true, net: true, sample: true, at: now });
+  Store.set("game:s2" + rid, { id: "s2" + rid, round: rid, type: "nassau", a: ids.slice(0, 2), b: ids.slice(2, 4), vf: 10, vb: 10, vt: 10, press: true, net: true, sample: true, at: now + 1 });
+}
+function clearRound(rid) {
+  players().forEach(p => Store.del(`score:${rid}:${p.id}`));
+  Object.keys(Store.d).filter(k => k.startsWith(`score:log:${rid}:`)).forEach(k => Store.del(k));
+  const s = Store.get("round:" + rid); if (s?.hcp) { const { hcp, frozenAt, ...rest } = s; Store.set("round:" + rid, rest); }
+  games().filter(g => g.round === rid && g.sample).forEach(g => Store.del("game:" + g.id));
+}
+
+/* ---------- actions ---------- */
+const A = {
+  me: () => pickMe(null),
+  meback: () => pickMe(),
+  setme: d => authed(d.p) ? signIn(d.p) : mePin(d.p),
+  pinreset: d => ask(`Reset ${esc(nick(d.p))}'s PIN?`, `${esc(nick(d.p))} sets a new one the next time he picks his name.`, "Reset PIN", () => { const p = P(d.p); if (!p) return; const { pin, ...rest } = p; Store.set("player:" + p.id, rest); toast("PIN reset"); }),
+  commish: () => { if (commish()) { lsSet("fh27-commish", ""); render(); toast("Commissioner mode off"); } else pinForm(); },
+  rid: d => { ui.rid = d.r; const s = rset(d.r); ui.hole = firstOpen(d.r, viewIds(R(d.r), s)); render(); },
+  gi: d => { ui.gi = Number(d.g); const s = rset(ui.rid); ui.hole = firstOpen(ui.rid, viewIds(R(ui.rid), s)); render(); },
+  mode: d => { ui.mode = d.m; render(); },
+  hole: d => { ui.hole = (((ui.hole | 0) + Number(d.d)) % 18 + 18) % 18; render(); },
+  goh: d => { ui.hole = Number(d.h); if (d.p && ui.gi >= 0) { const gi = rset(ui.rid).groups.findIndex(g => g.includes(d.p)); if (gi >= 0) ui.gi = gi; } ui.mode = "hole"; render(); },
+  sc: d => {
+    const r = R(ui.rid), s = rset(r.id); if (s.locked) return toast("This round is locked");
+    const h = ui.hole | 0, par = C[r.c].par[h], a = sc(r.id, d.p).slice(), dd = Number(d.d); let v = a[h];
+    if (v == null) v = par + dd; else if (dd === 0) return; else v += dd;
+    const prev = a[h]; a[h] = v < 1 ? null : Math.min(v, 15); Store.set(`score:${r.id}:${d.p}`, a); logScore(r.id, d.p, h, prev, a[h]);
+    if (!s.frozen && roundDone(r.id)) { freeze(r.id); toast(`Round ${r.n} is final. Handicaps are locked in for it.`); }
+  },
+  rsetup: () => roundForm(ui.rid),
+  tgroups: () => { const rid = $("f-round").dataset.r, d = readRound(rid); players().forEach(p => { const g = d.grp[p.id] | 0; if (g < d.tn) d.of[p.id] = g; else delete d.of[p.id]; }); roundForm(rid, d); },
+  tshuffle: () => {
+    const rid = $("f-round").dataset.r, d = readRound(rid), ix = p => p.index == null || p.index === "" ? 36 : Number(p.index) + (Number(p.adj) || 0) * 113 / 125;
+    const ps = players().sort((a, b) => ix(a) - ix(b) || Math.random() - 0.5); d.of = {};
+    ps.forEach((p, i) => { const round = Math.floor(i / d.tn), k = i % d.tn; d.of[p.id] = round % 2 ? d.tn - 1 - k : k; });
+    roundForm(rid, d); toast("Teams balanced by handicap");
+  },
+  brid: d => { ui.brid = d.r; render(); },
+  addgame: d => gamePicker(d.r),
+  gpick: d => gameForm(d.r, d.t, !!d.side),
+  sidebet: d => sidePicker(d.r || ""),
+  sbr: d => sidePicker(d.r),
+  sbf: d => { if (d.v === "mine" && !ui.me) return pickMe(() => { ui.sbf = "mine"; render(); }); ui.sbf = d.v; render(); },
+  sacc: d => {
+    const g = Store.get("game:" + d.id); if (!g || !ui.me || !waitingOn(g).includes(ui.me)) return;
+    const twin = Object.entries(g.ok || {}).find(([id, s]) => id !== ui.me && s.dev === DEV);
+    if (twin && Store.mode === "live") return toast(`Accept on your own phone. ${nick(twin[0])} already signed on this one.`);
+    const r = R(g.round), n = holesIn(g);
+    ask("Accept this bet?", `<b>${esc(gameName(g))}</b><br>${esc(gameWho(g))} · Round ${r.n}, ${esc(C[r.c].name)}<br><br>Once everyone accepts, it counts toward settle-up, and it can only be called off if everyone in it agrees.${n ? `<br><br><b>Heads up:</b> ${n} hole${n > 1 ? "s are" : " is"} already scored in this round. Your sign-off will show that.` : ""}`, "Accept bet", () => {
+      const cur = Store.get("game:" + d.id); if (!cur || cur.no) return toast("This bet is no longer open");
+      const ok = { ...(cur.ok || {}), [ui.me]: { at: Date.now(), dev: DEV } }, next = { ...cur, ok };
+      if (n) next.late = { ...(cur.late || {}), [ui.me]: n };
+      Store.set("game:" + d.id, next);
+      const left = waitingOn(next); toast(left.length ? `Signed. Waiting on ${left.map(nick).join(" & ")}` : "Bet's on");
+    });
+  },
+  sdec: d => ask("Decline this bet?", "It won't count, and the player who sent it will see you declined.", "Decline", () => { const g = Store.get("game:" + d.id); if (g) Store.set("game:" + d.id, { ...g, no: { pid: ui.me, at: Date.now() } }); }),
+  swd: d => ask("Withdraw this bet?", "It hasn't been accepted yet, so it just goes away.", "Withdraw", () => { const g = Store.get("game:" + d.id); if (g && !live(g)) Store.del("game:" + d.id); else toast("It's already been accepted"); }),
+  sdel: d => Store.del("game:" + d.id),
+  soff: d => ask("Call off this bet?", "It only comes off the books once everyone in it agrees.", "Call it off", () => {
+    const g = Store.get("game:" + d.id); if (!g) return;
+    const off = { ...(g.off || {}), [ui.me]: Date.now() }, left = inBet(g).filter(id => !off[id]);
+    if (!left.length) { Store.del("game:" + d.id); toast("Bet called off"); } else { Store.set("game:" + d.id, { ...g, off }); toast(`Waiting on ${left.map(nick).join(" & ")} to agree`); }
+  }),
+  press: d => {
+    const g = Store.get("game:" + d.id); if (!g || !ui.me) return;
+    const k = d.s, h = Number(d.h), sg = SEGS.find(x => x[0] === k), others = inBet(g).filter(id => id !== ui.me);
+    ask(`Press the ${SEGNM[k]}?`, `A new ${dollars(segVal(g, k))} bet on holes ${h + 1}–${sg[3] + 1}, on top of what's already riding. ${esc(others.map(nick).join(" & "))} ${others.length > 1 ? "have" : "has"} to accept it.`, "Press", () => {
+      const cur = Store.get("game:" + d.id); if (!cur) return;
+      const pr = { id: uid(), seg: k, from: h, by: ui.me, at: Date.now(), ok: { [ui.me]: { at: Date.now(), dev: DEV } } };
+      Store.set("game:" + d.id, { ...cur, presses: [...(cur.presses || []), pr] }); toast(`Pressed. Waiting on ${others.map(nick).join(" & ")}`);
+    });
+  },
+  pacc: d => {
+    const g = Store.get("game:" + d.id), p = g?.presses?.find(x => x.id === d.p); if (!p || !ui.me) return;
+    const twin = Object.entries(p.ok || {}).find(([id, s]) => id !== ui.me && s.dev === DEV);
+    if (twin && Store.mode === "live") return toast(`Accept on your own phone. ${nick(twin[0])} already signed on this one.`);
+    const thru = thruAll(g, inBet(g)), late = thru > p.from ? thru - p.from : 0;
+    ask("Accept the press?", `${esc(nick(p.by))} pressed the ${SEGNM[p.seg]}: a new ${dollars(segVal(g, p.seg))} bet starting on hole ${p.from + 1}.${late ? `<br><br><b>Heads up:</b> ${late} hole${late > 1 ? "s" : ""} of the press ${late > 1 ? "are" : "is"} already scored. Your acceptance will show that.` : ""}`, "Accept press", () => setPress(d.id, d.p, x => ({ ...x, ok: { ...(x.ok || {}), [ui.me]: { at: Date.now(), dev: DEV } }, ...(late ? { late: { ...(x.late || {}), [ui.me]: late } } : {}) }), "Press is on"));
+  },
+  pdec: d => ask("Decline the press?", "The original bet stays on. The press just won't count.", "Decline", () => setPress(d.id, d.p, x => ({ ...x, no: { pid: ui.me, at: Date.now() } }), "Press declined")),
+  pwd: d => setPress(d.id, d.p, () => null, "Press withdrawn"),
+  pdel: d => setPress(d.id, d.p, () => null),
+  sun: d => { const g = Store.get("game:" + d.id); if (!g) return; const off = { ...(g.off || {}) }; delete off[ui.me]; Store.set("game:" + d.id, { ...g, off }); },
+  gfill: d => {
+    const f = $("f-game"), r = R(f.dataset.r), s = rset(r.id), i = Number(d.g), ids = i < 0 ? players().map(p => p.id) : s.groups[i] || [];
+    if (f.dataset.mode === "order") { if (ids.length < 4) return toast("That group doesn't have 4 players"); [0, 1, 2, 3].forEach(k => $("g-o-" + k).value = ids[k]); }
+    else players().forEach(p => { const el = $("g-p-" + p.id); if (el) el.value = ids.includes(p.id) ? "in" : ""; });
+  },
+  wolf: d => xset(d.id, a => { const h = ui.hole | 0, cur = a[h] || {}; if (d.v.startsWith("p:")) { const p = d.v.slice(2); a[h] = cur.m === "p" && cur.p === p ? null : { m: "p", p }; } else a[h] = cur.m === d.v ? null : { m: d.v }; }),
+  snake: d => xset(d.id, a => { a[ui.hole | 0] = d.v || null; }),
+  bbb: d => xset(d.id, a => { const h = ui.hole | 0, [k, p] = d.v.split(":"), cur = { ...(a[h] || {}) }; if (cur[k] === p) delete cur[k]; else cur[k] = p; a[h] = cur; }),
+  junk: d => { const [p, k] = d.v.split(":"); xset(d.id + ":" + p, a => { const h = ui.hole | 0, s = new Set(a[h] || []); s.has(k) ? s.delete(k) : s.add(k); a[h] = [...s]; }); },
+  delgame: d => ask("Remove this game?", "Its results come off everyone's balance.", "Remove", () => Store.del("game:" + d.id)),
+  addprop: () => propForm(),
+  pres: d => { const p = Store.get("prop:" + d.id); if (p) Store.set("prop:" + d.id, { ...p, status: d.v }); },
+  delprop: d => ask("Delete this prop?", "It comes off everyone's balance.", "Delete", () => Store.del("prop:" + d.id)),
+  paid: d => { const ph = Number(d.ph) || 1; ask("Mark as paid?", `${esc(nick(d.f))} paid ${esc(nick(d.t))} ${dollars(Number(d.a))} for ${PHASES[ph].toLowerCase()}.`, "Mark paid", () => { const id = uid(); Store.set("pay:" + id, { id, from: d.f, to: d.t, amt: Number(d.a), phase: ph, at: Date.now() }); }); },
+  unpay: d => Store.del("pay:" + d.id),
+  adj: d => { const p = P(d.p); if (!p) return; const a = Math.max(-18, Math.min(18, (Number(p.adj) || 0) + Number(d.d))); Store.set("player:" + p.id, { ...p, adj: a }); },
+  editp: d => playerForm(d.p),
+  venmo: () => venmoForm(),
+  addp: () => playerForm(null),
+  delp: d => ask("Remove this player?", "Their scores stay saved but drop out of games and the leaderboard.", "Remove", () => Store.del("player:" + d.p)),
+  sample: d => { sample(d.r); closeModal(); toast("Sample scores and games added"); },
+  clearr: d => { clearRound(d.r); closeModal(); toast("Round cleared"); },
+  yes: () => { const f = onYes; onYes = null; closeModal(); f && f(); },
+  close: () => closeModal()
+};
+document.addEventListener("click", e => {
+  if (e.target === M) return closeModal();
+  if (e.target.closest("#sbn") && $("sbn").dataset.r) { ui.rid = $("sbn").dataset.r; ui.mode = "hole"; }
+  const vp = e.target.closest("a.vpay"); if (vp) { opened.add(vp.dataset.k); setTimeout(render, 400); return; }   // let the link open Venmo, then nudge "Mark paid"
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const f = A[el.dataset.act]; if (f) { e.preventDefault(); f(el.dataset, el); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !M.hidden) closeModal(); });
+document.addEventListener("change", e => {
+  if (e.target.id === "g-type") { const f = $("f-game"); gameForm(f.dataset.r, e.target.value); }
+  if (e.target.id === "ch-pick") { const v = e.target.value; v ? Store.set("champ:2027", { pid: v }) : Store.del("champ:2027"); toast(v ? `The Peak goes to ${nick(v)}` : "Back to automatic"); }
+  if (e.target.id === "rs-tn") { const rid = $("f-round").dataset.r, d = readRound(rid), prev = rset(rid).teams.n; if (d.tn && (!prev || d.tn !== prev)) d.best = d.tn >= 4 ? 1 : 2; roundForm(rid, d); }
+  if (e.target.classList.contains("ix")) {
+    const p = P(e.target.dataset.p), raw = e.target.value.trim(), n = Number(raw);
+    if (!p) return; if (raw !== "" && (!Number.isFinite(n) || n < -10 || n > 54)) { toast("Index must be between -10 and 54"); return; }
+    Store.set("player:" + p.id, { ...p, index: raw === "" ? null : Math.round(n * 10) / 10 }); toast(`${nick(p.id)}: ${raw === "" ? "no index" : "index " + (Math.round(n * 10) / 10)}`);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList?.contains("ix")) e.target.blur(); });
+view.addEventListener("focusout", () => setTimeout(() => { if (held && !typing()) { held = false; render(); } }, 0));
+const val = id => $(id)?.value ?? "", amt = id => Math.max(0, Number(val(id)) || 0);
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, ps = players();
+  if (f.id === "f-pin") { if (val("c-pin") === PIN) { lsSet("fh27-commish", "1"); closeModal(); render(); toast("Commissioner mode on"); } else toast("Wrong PIN"); return; }
+  if (f.id === "f-me") {
+    const pid = f.dataset.p, p = P(pid), pin = val("m-pin").trim(); if (!p) return closeModal();
+    if (Date.now() < pinWait) return toast("Too many tries. Wait 30 seconds.");
+    if (!/^\d{4}$/.test(pin)) return toast("PINs are 4 digits");
+    if (!p.pin) {
+      if (val("m-pin2").trim() !== pin) return toast("The two PINs don't match");
+      pinHash(pid, pin).then(h => { Store.set("player:" + pid, { ...P(pid), pin: h }); lsSet(AUTH, JSON.stringify({ pid, h })); signIn(pid); toast("PIN saved"); });
+      return;
+    }
+    pinHash(pid, pin).then(h => {
+      if (h !== P(pid)?.pin) { $("m-pin").value = ""; if (++pinMiss >= 5) { pinMiss = 0; pinWait = Date.now() + 30000; } return toast("Wrong PIN"); }
+      pinMiss = 0; lsSet(AUTH, JSON.stringify({ pid, h })); signIn(pid);
+    });
+    return;
+  }
+  if (f.id === "f-venmo") {
+    const p = P(ui.me), h = vh(val("v-h")); if (!p) return closeModal();
+    if (h && !/^[A-Za-z0-9_-]{2,30}$/.test(h)) return toast("Venmo usernames are letters, numbers, - and _");
+    Store.set("player:" + p.id, { ...p, venmo: h }); closeModal(); toast(h ? `Saved @${h}` : "Venmo removed"); return;
+  }
+  if (f.id === "f-player") {
+    const name = val("e-name").trim(); if (!name) return toast("Add a name");
+    const id = f.dataset.p || "p" + uid(), old = P(id) || { order: ps.length + 10 };
+    const ix = val("e-index").trim();
+    Store.set("player:" + id, { ...old, id, name, nick: val("e-nick").trim() || name.split(" ")[0], index: ix === "" ? null : Number(ix), venmo: val("e-venmo").trim() });
+    closeModal(); toast("Saved"); return;
+  }
+  if (f.id === "f-round") {
+    const r = R(f.dataset.r), d = readRound(r.id), groups = r.times.map(() => []), old = Store.get("round:" + r.id) || {};
+    ps.forEach(p => groups[Math.min(r.times.length - 1, d.grp[p.id] | 0)].push(p.id));
+    const next = { ...old, tee: d.tee, allow: d.allow, locked: d.lock, groups };
+    if (d.tn) { const of = {}; Object.entries(d.of).forEach(([id, t]) => { if (t < d.tn && P(id)) of[id] = t; }); next.teams = { n: d.tn, names: d.names.slice(0, d.tn), of, best: d.best, metric: d.metric }; }
+    else delete next.teams;
+    if ($("rs-recalc")?.checked) { delete next.hcp; delete next.frozenAt; }
+    Store.set("round:" + r.id, next);
+    if (next.locked || roundDone(r.id)) freeze(r.id);
+    closeModal(); toast("Round saved"); return;
+  }
+  if (f.id === "f-game") {
+    const t = f.dataset.t, mode = f.dataset.mode, sel = ps.map(p => [p.id, val("g-p-" + p.id)]);
+    const g = { id: uid(), round: f.dataset.r, type: t, at: Date.now(), net: $("g-net") ? $("g-net").checked : true };
+    if (f.dataset.ur) { g.useRound = true; g.val = amt("g-val"); if (roundTeams(g.round).filter(x => x.ids.length).length < 2) return toast("Put players on at least 2 teams first"); Store.set("game:" + g.id, g); closeModal(); toast("Game added"); return; }
+    if (mode === "in") g.players = sel.filter(x => x[1] === "in").map(x => x[0]);
+    if (mode === "sides") { g.a = sel.filter(x => x[1] === "a").map(x => x[0]); g.b = sel.filter(x => x[1] === "b").map(x => x[0]); if (!g.a.length || !g.b.length) return toast("Put players on both sides"); }
+    if (mode === "order") { g.order = [0, 1, 2, 3].map(i => val("g-o-" + i)); if (new Set(g.order).size !== 4) return toast("Pick 4 different players"); }
+    const need = { nines: [3, 4], bbb: [2, 4], snake: [2, 8], rabbit: [2, 8], skins: [2, 99], pot: [2, 99], stableford: [2, 99], quota: [2, 99], junk: [2, 99] }[t];
+    if (need && (g.players.length < need[0] || g.players.length > need[1])) return toast(need[1] === 99 ? `Pick at least ${need[0]} players` : `Pick ${need[0]} to ${need[1]} players`);
+    if ((t === "nassau" || t === "match") && (g.a.length > 2 || g.b.length > 2)) return toast("Sides are 1 or 2 players");
+    if (t === "vegas" && (g.a.length !== 2 || g.b.length !== 2)) return toast("Vegas is 2 vs 2");
+    if (t === "nassau") { g.vf = amt("g-vf"); g.vb = amt("g-vb"); g.vt = amt("g-vt"); g.press = $("g-press").checked; }
+    else if (t === "match") { g.type = "nassau"; g.vf = 0; g.vb = 0; g.vt = amt("g-vt"); g.press = false; }
+    else if (t === "skins") { g.buy = amt("g-buy"); g.carry = $("g-carry").checked; }
+    else if (t === "pot" || t === "stableford" || t === "quota") { g.type = "pot"; g.score = t === "pot" ? val("g-score") : t; g.buy = amt("g-buy"); g.pay = val("g-pay").split(",").map(Number); }
+    else if (t === "team") { g.best = Number(val("g-best")) || 2; g.val = amt("g-val"); if (g.a.length < g.best || g.b.length < g.best) return toast(`Each team needs at least ${g.best} players`); }
+    else { g.val = amt("g-val"); if (t === "vegas") g.flip = $("g-flip").checked; if (t === "junk") { g.kinds = JUNK.filter(([k]) => $("g-j-" + k).checked).map(([k]) => k); g.birdies = $("g-bird").checked; } }
+    if (f.dataset.side) {
+      if (!ui.me) return pickMe();
+      if (!inBet(g).includes(ui.me)) return toast("Put yourself in the bet");
+      Object.assign(g, { side: true, by: ui.me, ok: { [ui.me]: { at: Date.now(), dev: DEV } } });
+      Store.set("game:" + g.id, g); closeModal();
+      if (ui.tab !== "bets") location.hash = "bets";
+      toast(`Sent. Waiting on ${waitingOn(g).map(nick).join(" & ")} to accept`); return;
+    }
+    Store.set("game:" + g.id, g); closeModal(); toast("Game added"); return;
+  }
+  if (f.id === "f-prop") {
+    const text = val("p-text").trim(); if (!text) return toast("Describe the bet");
+    const sel = ps.map(p => [p.id, val("p-s-" + p.id)]), a = sel.filter(x => x[1] === "a").map(x => x[0]), b = sel.filter(x => x[1] === "b").map(x => x[0]);
+    if (!a.length || !b.length) return toast("Put someone on each side");
+    const id = uid(); Store.set("prop:" + id, { id, text, round: val("p-round"), a, b, sa: amt("p-sa"), sb: amt("p-sb"), status: "open", by: ui.me, at: Date.now() });
+    closeModal(); toast("Prop posted"); return;
+  }
+});
+
+/* Score history: a change to a score that was already in gets logged under score:log:<round>:<player>:<hole>
+   (kept under score: so the database accepts it). Taps by the same phone within 2 minutes count as one edit,
+   so entering a score and fixing it right away isn't logged. */
+const editing = {};
+function logScore(rid, pid, h, prev, next) {
+  if (prev === next) return;
+  const k = `${rid}:${pid}:${h}`, key = "score:log:" + k, now = Date.now(), had = Store.get(key) || [];
+  let ss = editing[k]; if (!ss || now - ss.at > 120000) ss = editing[k] = { id: uid(), from: prev, at: now }; else ss.at = now;
+  if (ss.from == null && !had.length) return;          // first time this hole got a score
+  const arr = had.slice(), i = arr.findIndex(e => e.sid === ss.id);
+  if (i >= 0) { if (next === ss.from) arr.splice(i, 1); else arr[i] = { ...arr[i], to: next, at: now }; }
+  else if (next !== ss.from) arr.push({ sid: ss.id, rid, pid, h, by: ui.me || "", from: ss.from, to: next, at: now });
+  if (arr.length) Store.set(key, arr); else if (had.length) Store.del(key);
+}
+const holeLog = (rid, pid, h) => Store.get(`score:log:${rid}:${pid}:${h}`) || [];
+function changeLog(rid) {
+  const L = Store.list(`score:log:${rid}:`).flat().filter(e => e && e.at).sort((a, b) => b.at - a.at); if (!L.length) return "";
+  const row = e => { const who = esc(nick(e.by) || "Someone"), whose = e.by === e.pid ? "their" : esc(nick(e.pid)) + "'s";
+    return `<li><button class="lnk" data-act="goh" data-h="${e.h}" data-p="${e.pid}">Hole ${e.h + 1}</button><span>${e.to == null ? `${who} cleared ${whose} score (was ${e.from})` : e.from == null ? `${who} re-entered ${whose} score as ${e.to}` : `${who} changed ${whose} score from ${e.from} to ${e.to}`}</span><span class="sub">${esc(when(e.at))}</span></li>`; };
+  return `<h3 class="sec">Score changes</h3><div class="card"><ul class="log">${L.slice(0, 8).map(row).join("")}</ul>${L.length > 8 ? `<details class="how"><summary>Show all ${L.length}</summary><ul class="log">${L.slice(8).map(row).join("")}</ul></details>` : ""}</div>
+    <p class="sub">Changes to a score that was already in. Fixing a score within 2 minutes of entering it doesn't count.</p>`;
+}
+function setPress(gid, pid, fn, msg) {
+  const g = Store.get("game:" + gid); if (!g) return;
+  const presses = (g.presses || []).map(p => p.id === pid ? fn(p) : p).filter(Boolean);
+  Store.set("game:" + gid, { ...g, presses }); if (msg) toast(msg);
+}
+function xset(k, fn) { if (rset(ui.rid).locked) return toast("This round is locked"); const a = x18(xget(k)); fn(a); Store.set("score:x:" + k, a); }
+/* ---------- render + boot ---------- */
+let held = false;
+const typing = () => { const a = document.activeElement; return !!a && view.contains(a) && a.tagName === "INPUT"; };
+function render() {
+  if (typing()) { held = true; return; }
+  if (ui.me && Store.ok && P(ui.me) && !authed(ui.me)) ui.me = "";
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + ui.tab ? "page" : "false"));
+  $("me").textContent = (ui.me && P(ui.me) ? nick(ui.me) : "Who are you?") + (commish() ? " · commish" : "");
+  const mine = ui.me ? sideBets().filter(g => waitingOn(g).includes(ui.me)) : [];
+  const prs = ui.me ? liveGames().flatMap(g => pendPress(g).filter(p => inBet(g).includes(ui.me) && !p.ok?.[ui.me]).map(p => ({ g, p }))) : [];
+  const todo = mine.length + prs.length, sbn = $("sbn");
+  document.querySelector('.tabs a[href="#bets"]').innerHTML = "Bets" + (todo ? `<span class="badge" aria-label="${todo} waiting on you">${todo}</span>` : "");
+  // a press is easiest to answer on the scorecard, where "Your bets" shows it; a new side bet on the Bets tab
+  const dest = mine.length ? "bets" : "scores"; sbn.href = "#" + dest;
+  sbn.hidden = !todo || ui.tab === dest;
+  if (todo) sbn.textContent = todo > 1 ? `${todo} bets and presses are waiting on you. Tap to accept or decline.` : mine.length ? `${nick(mine[0].by)} sent you a side bet. Tap to accept or decline.` : `${nick(prs[0].p.by)} pressed the ${SEGNM[prs[0].p.seg]} on you. Tap to accept or decline.`;
+  sbn.dataset.r = !mine.length && prs.length ? prs[0].g.round : "";
+  $("nx").textContent = nextUp();
+  if (!Store.ok) { view.innerHTML = `<div class="card note">Can't reach the shared scorebook. Check your signal, then <button class="btn sm" onclick="location.reload()">Try again</button></div>`; return; }
+  view.innerHTML = ({ schedule: viewSchedule, scores: viewScores, board: viewBoard, bets: viewBets, settle: viewSettle, roster: viewRoster, champs: viewChamps }[ui.tab] || viewSchedule)();
+  saveUi();
+}
+let raf = 0; Store.subs.add(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); });
+function go() { const h = location.hash.slice(1); if (TABS.includes(h) && h !== ui.tab) { ui.tab = h; render(); if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop }); } }
+addEventListener("hashchange", go);
+addEventListener("storage", e => { if (e.key === LS && Store.mode === "local") { try { Store.d = JSON.parse(e.newValue || "{}"); } catch {} Store.emit(); } });
+async function start(snap) {
+  if (snap && snap.tab) Object.assign(ui, snap);
+  const h = location.hash.slice(1); if (TABS.includes(h)) ui.tab = h;
+  const live = !!(SB.url && SB.key) && LIVE_HOSTS.includes(location.hostname);
+  Store.mode = live ? "live" : "local"; Store.backend = live ? Supa : Local;
+  try { Store.d = await Store.backend.load(); } catch (e) { Store.ok = false; }
+  const b = $("banner");
+  if (!live) { b.hidden = false; b.textContent = "Preview: everything saves on this device only. Once it's live, scores and bets sync to everyone's phone."; }
+  if (Store.ok && !players().length) ROSTER.forEach(([n, ix], i) => { const id = "p" + (i + 1); Store.set("player:" + id, { id, name: n, nick: n.split(" ")[0], index: ix, team: "", venmo: "", order: i }); });
+  else if (Store.ok && !Store.get("seed:idx2")) { ROSTER.forEach(([n, ix], i) => { const p = P("p" + (i + 1)); if (p && (p.index == null || p.index === "") && ix != null) Store.set("player:" + p.id, { ...p, index: ix }); }); Store.set("seed:idx2", 1); }
+  if (ui.me && !authed(ui.me)) ui.me = "";
+  if (Store.ok) ROUNDS.forEach(r => { const s = Store.get("round:" + r.id); if (s?.locked) freeze(r.id); else freezeIfDone(r.id); });
+  render();
+  if (Store.ok && !ui.me) pickMe();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ ...ui }));
+hot?.ready ? hot.ready(start) : start(hot?.data ?? null);
+}
+</script>
+</body>
+</html>
